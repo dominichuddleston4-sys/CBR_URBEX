@@ -918,7 +918,7 @@ function resetAppSettings(){
  localStorage.setItem("ce_settings",JSON.stringify(appSettings));syncSettingsControls();applyAppearance();
  if(map)map.setView([-35.28,149.13],10);setMapStyle(appSettings.mapStyle);renderMap();
 }
-function showAppInfo(){alert("Canberra Explorer\\nVersion 2.2\\n\\nYour settings and personal additions are stored on this device. Map tiles and online updates need an internet connection.");}
+function showAppInfo(){alert("Canberra Explorer\\nVersion 2.1 preview\\n\\nYour settings and personal additions are stored on this device. Map tiles and online updates need an internet connection.");}
 function exportMyData(){
  const data={app:"Canberra Explorer",exportedAt:new Date().toISOString(),customPlaces:custom,savedPlaces:saved,settings:appSettings,journal:ceJournal,conditionReports:ceConditionReports};
  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
