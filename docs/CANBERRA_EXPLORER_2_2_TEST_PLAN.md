@@ -3,7 +3,7 @@
 Status: **RELEASED — READY FOR USER ACCEPTANCE TESTING — DEVICE CHECKS PENDING**
 
 Release date: 30 November 2026  
-Android version: 2.2 (versionCode 389)  
+Android version: 2.2 (versionCode 390)  
 Pull request: [#19](https://github.com/dominichuddleston4-sys/CBR_URBEX/pull/19) — merged  
 Merge commit: `2630af89dadc46c0239cc0c201d59ce55173bf40`
 
@@ -13,8 +13,8 @@ Merge commit: `2630af89dadc46c0239cc0c201d59ce55173bf40`
 - [x] Permanent Android signing key restored successfully in the production workflow.
 - [x] Signed release APK built successfully.
 - [x] GitHub Release `v2.2` created and `app-release.apk` uploaded successfully.
-- [x] Update metadata published; `version.json` reports versionCode 389 and versionName 2.2.
-- [x] Production workflow run [46404773181](https://github.com/dominichuddleston4-sys/CBR_URBEX/actions/runs/46404773181) completed successfully.
+- [x] Update metadata published; `version.json` reports versionCode 390 and versionName 2.2.
+- [x] Final production workflow run [46406239074](https://github.com/dominichuddleston4-sys/CBR_URBEX/actions/runs/46406239074) completed successfully, including the refreshed APK upload to release `v2.2`.
 - [x] No new Firebase writes or Firestore-rule changes were introduced for the 2.2 tools.
 
 ## Android feature acceptance checks — user testing pending
@@ -33,7 +33,7 @@ These are post-release user acceptance checks, not claims of completed device te
 - [ ] Compass starts only after tapping Start compass and behaves correctly on the device.
 - [ ] Weather coordinates are disclosed and sent to Open-Meteo only after the user taps Weather near me.
 - [ ] Field safety checklist persists after closing and reopening the app.
-- [ ] Before/current/after photos can be selected, resized, stored locally and shown against the correct location; verify the eight-photo retention limit and backup/restore.
+- [ ] Before/current/after photos can be selected, resized, stored locally and shown against the correct location; verify the eight-photo local retention limit and backup/restore.
 - [ ] Research checks require a public source before a checked status can be saved and do not change shared directory status.
 - [ ] Watchlist shows only local condition reports; no remote alert or push-notification claim is made.
 - [ ] Offline field pack exports selected data and excludes unconfirmed coordinates and map tiles.
