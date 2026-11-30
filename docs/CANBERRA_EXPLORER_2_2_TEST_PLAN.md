@@ -62,3 +62,16 @@ The production signed APK and GitHub Release upload are confirmed by the success
 ## Manual device record
 
 Record Android device model, OS version, test date, result and screenshots for the checks above. Automated CI and a successful signed APK build do not replace physical-device testing. The user will provide the device results.
+
+## Explorer tools reliability follow-up — proposed changes (not yet released)
+
+This follow-up hardens the existing 2.2 tools without changing Firebase rules or making local data public:
+
+- GPS now checks secure-context availability, validates returned coordinates and gives actionable permission/timeout/unavailable messages.
+- Weather validates the device position and API response before displaying values; failures are logged locally and explained without exposing coordinates in the UI.
+- Compass now has an explicit stop control, removes listeners on close and reports when no sensor heading arrives. Real-device sensor behaviour still requires user acceptance testing.
+- Location research checks and community suggestions validate public source URLs/references and only update in-memory records after localStorage confirms the save.
+- JSON exports share a safer download helper that keeps the object URL alive briefly after the download click; field-pack exports deduplicate selections and clarify that map tiles/offline routing are not included.
+- Watchlist changes validate the selected place and report storage failures rather than silently claiming a save.
+
+Automated CI must validate inline JavaScript syntax and build a test APK for this follow-up PR. No claim is made that GPS, compass, camera, offline operation or other Android hardware checks have passed; these remain physical-device acceptance tests after installation.
