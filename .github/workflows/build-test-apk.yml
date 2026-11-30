@@ -45,6 +45,20 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
+      - name: Validate embedded web app JavaScript and 2.1 feature anchors
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = html.split('<script>').slice(1).map(chunk => chunk.split('</script>')[0]);
+          if (!scripts.length) throw new Error('No inline app script found');
+          scripts.forEach((source) => new Function(source));
+          for (const id of ['ceDashboard', 'categoryFilter', 'ceJournalModal', 'ceConditionModal', 'gallerySearch']) {
+            if (!html.includes('id="' + id + '"')) throw new Error('Missing 2.1 feature anchor: ' + id);
+          }
+          console.log('Validated ' + scripts.length + ' inline script(s) and all 2.1 feature anchors.');
+          NODE
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -74,8 +88,8 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           APP_VERSION_CODE: ${{ github.run_number }}
-          APP_VERSION_NAME: ${{ github.ref == 'refs/heads/main' && '2.0½' || (github.ref == 'refs/heads/feature/2.0.5-photo-galleries' && '2.0½-test' || (github.ref == 'refs/heads/release/2-0-half-iphone-menu' && '2.0½-release-test' || (github.ref == 'refs/heads/feature/iphone-matched-android-ui' && '2.0½-iphone-test' || format('1.{0}', github.run_number)))) }}
-          APP_WEB_URL: ${{ (github.ref == 'refs/heads/feature/share-place-backup-restore' || github.event.pull_request.head.ref == 'feature/share-place-backup-restore') && 'https://deploy-preview-17--cbrurbex.netlify.app/' || (github.ref == 'refs/heads/feature/2.0.5-photo-galleries' && 'https://deploy-preview-7--cbrurbex.netlify.app/' || (github.ref == 'refs/heads/feature/iphone-matched-android-ui' && 'https://deploy-preview-10--cbrurbex.netlify.app/' || (github.ref == 'refs/heads/release/2-0-half-iphone-menu' && 'https://deploy-preview-11--cbrurbex.netlify.app/' || 'https://dominichuddleston4-sys.github.io/CBR_URBEX/'))) }}
+          APP_VERSION_NAME: ${{ github.ref == 'refs/heads/main' && '2.1' || (github.event.pull_request.head.ref == 'feature/canberra-explorer-2-1' && '2.1-test' || (github.ref == 'refs/heads/feature/2.0.5-photo-galleries' && '2.0½-test' || (github.ref == 'refs/heads/release/2-0-half-iphone-menu' && '2.0½-release-test' || (github.ref == 'refs/heads/feature/iphone-matched-android-ui' && '2.0½-iphone-test' || format('1.{0}', github.run_number))))) }}
+          APP_WEB_URL: ${{ github.event.pull_request.number && format('https://deploy-preview-{0}--cbrurbex.netlify.app/', github.event.pull_request.number) || ((github.ref == 'refs/heads/feature/share-place-backup-restore' || github.event.pull_request.head.ref == 'feature/share-place-backup-restore') && 'https://deploy-preview-17--cbrurbex.netlify.app/' || (github.ref == 'refs/heads/feature/2.0.5-photo-galleries' && 'https://deploy-preview-7--cbrurbex.netlify.app/' || (github.ref == 'refs/heads/feature/iphone-matched-android-ui' && 'https://deploy-preview-10--cbrurbex.netlify.app/' || (github.ref == 'refs/heads/release/2-0-half-iphone-menu' && 'https://deploy-preview-11--cbrurbex.netlify.app/' || 'https://dominichuddleston4-sys.github.io/CBR_URBEX/')))) }}
         run: |
           gradle --no-daemon --stacktrace --info -PappVersionCode="$APP_VERSION_CODE" -PappVersionName="$APP_VERSION_NAME" -PappWebUrl="$APP_WEB_URL" assembleRelease
           mkdir -p release
