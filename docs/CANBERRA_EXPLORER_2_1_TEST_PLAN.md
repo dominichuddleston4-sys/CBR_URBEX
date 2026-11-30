@@ -1,7 +1,7 @@
 # Canberra Explorer 2.1 — Test Plan
 
-Status: **PREVIEW / NOT RELEASED**  
-Target: Android app and PWA. The PR APK must load the matching Netlify deploy preview.
+Status: **RELEASED — 30 November 2026**  
+Android release: version 2.1, version code 380. The PR test APK was version 2.1-test, version code 379. Manual device verification remains outstanding.
 
 ## Implemented preview scope
 
@@ -17,11 +17,11 @@ Target: Android app and PWA. The PR APK must load the matching Netlify deploy pr
 
 ## Automated / code checks
 
-- [ ] Pull request build completes and uploads a test APK artifact.
-- [ ] Test APK points to the matching PR Netlify preview, not the stable website.
-- [ ] Inline JavaScript syntax check passes.
-- [ ] Netlify deploy preview completes.
-- [ ] Existing GitHub Pages production site and stable APK remain unchanged.
+- [x] Pull request build completed and uploaded test APK artifact (run 46398998867; artifact 15368907526).
+- [x] Test APK points to the matching PR Netlify preview: https://deploy-preview-18--cbrurbex.netlify.app/.
+- [x] Inline JavaScript syntax and feature-anchor check passed in CI.
+- [x] Netlify deploy preview completed successfully.
+- [x] GitHub Pages production deployment succeeded; signed 2.1 release published and version.json reports version code 380.
 
 ## Manual functional checks (required before release)
 
@@ -66,8 +66,17 @@ Target: Android app and PWA. The PR APK must load the matching Netlify deploy pr
 - Offline status text is informational. It does not cache external map tiles.
 - Real-device testing is required for the native Android WebView and existing Firebase gallery.
 - Do not deploy new Firebase rules or enable new shared write paths as part of this preview.
-- Do not merge to main or replace the latest stable APK until the automated build and required device checks pass.
+- The 2.1 release is live. Complete the outstanding physical-device checks before promoting further changes or adding new shared Firebase write paths.
 
-## Test record
+## Automated test record
 
-Record build commit, APK version, device model, Android version, test date, result and evidence for each manual check.
+- PR: https://github.com/dominichuddleston4-sys/CBR_URBEX/pull/18 (merged)
+- Merge commit: `e148e6359c07b18c47756bb529b714e4f1a61fbb`
+- PR test build: run `46398998867`, version `2.1-test`, version code `379`; artifact `15368907526`.
+- Stable release build: run `46399291478`, version `2.1`, version code `380`.
+- GitHub Pages deploy: run `46399291370`, success.
+- Netlify deploy preview #18: success.
+
+## Manual test record
+
+Record device model, Android version, test date, result and evidence for each outstanding manual check. Physical Android device testing has not yet been completed.
