@@ -527,6 +527,12 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onPause() {
+        stopNativeCompass();
+        super.onPause();
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
         if (firebaseAuth != null && firebaseAuth.getCurrentUser() != null) { registerCurrentUserAndCheckAccess(); checkForApkUpdate(); }
