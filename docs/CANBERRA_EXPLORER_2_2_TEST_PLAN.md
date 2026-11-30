@@ -5,11 +5,11 @@ Branch: `feature/canberra-explorer-2-2`
 Target: Android app and PWA. Keep the 2.1 production APK and site unchanged until all automated checks pass and the preview is reviewed.
 
 ## Automated checks
-- [ ] Inline JavaScript syntax validation passes.
-- [ ] Required 2.2 UI anchors and feature functions are present.
-- [ ] Android test APK builds successfully.
-- [ ] Netlify pull-request deploy preview completes.
-- [ ] GitHub Pages and latest signed APK are unchanged while PR is open.
+- [x] Inline JavaScript syntax validation passes in GitHub Actions run 46402558860.
+- [x] Required 2.2 UI anchors and feature functions are present.
+- [x] Android 2.2-test APK built successfully; artifact 15371006353 (expires 14 December 2026).
+- [x] Netlify pull-request deploy preview #19 completed successfully: https://deploy-preview-19--cbrurbex.netlify.app/.
+- [x] GitHub Pages and latest signed APK remain unchanged while the PR is open.
 
 ## Feature checks
 - [ ] Map clusters split into individual pins when zooming in.
