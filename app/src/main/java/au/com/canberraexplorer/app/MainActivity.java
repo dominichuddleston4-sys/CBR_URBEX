@@ -35,6 +35,11 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.view.Gravity;
 import android.view.ViewGroup;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.view.Surface;
 
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
@@ -72,6 +77,8 @@ public class MainActivity extends Activity {
     private static final String PREFS = "canberra_explorer_updates";
     private static final String PENDING_DOWNLOAD = "pending_download_id";
     private WebView webView;
+    private SensorManager compassSensorManager;
+    private SensorEventListener compassSensorListener;
     private GeolocationPermissions.Callback geoCallback;
     private String geoOrigin;
     private AlertDialog updateDialog;
@@ -184,6 +191,13 @@ public class MainActivity extends Activity {
             }
         });
         webView.addJavascriptInterface(new Object() {
+            @JavascriptInterface public boolean startCompass() {
+                return MainActivity.this.startNativeCompass();
+            }
+            @JavascriptInterface public void stopCompass() {
+                MainActivity.this.stopNativeCompass();
+            }
+
             @JavascriptInterface public void openOfflineMap(String placesGeoJson) {
                 Intent intent = new Intent(MainActivity.this, OfflineMapActivity.class);
                 if (placesGeoJson != null && placesGeoJson.length() <= 2000000) intent.putExtra("places_geojson", placesGeoJson);
@@ -364,6 +378,55 @@ public class MainActivity extends Activity {
         webView.loadUrl(getString(R.string.app_web_url));
     }
 
+
+    private boolean startNativeCompass() {
+        if (compassSensorManager == null) {
+            compassSensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
+        }
+        if (compassSensorManager == null) return false;
+        final Sensor rotationSensor = compassSensorManager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
+        if (rotationSensor == null) return false;
+        runOnUiThread(() -> {
+            stopNativeCompass();
+            compassSensorListener = new SensorEventListener() {
+                @Override public void onSensorChanged(SensorEvent event) {
+                    if (event.sensor.getType() != Sensor.TYPE_ROTATION_VECTOR || webView == null) return;
+                    float[] rotation = new float[9];
+                    float[] adjusted = new float[9];
+                    float[] orientation = new float[3];
+                    SensorManager.getRotationMatrixFromVector(rotation, event.values);
+                    int axisX = SensorManager.AXIS_X;
+                    int axisY = SensorManager.AXIS_Y;
+                    int displayRotation = getWindowManager().getDefaultDisplay().getRotation();
+                    if (displayRotation == Surface.ROTATION_90) {
+                        axisX = SensorManager.AXIS_Y; axisY = SensorManager.AXIS_MINUS_X;
+                    } else if (displayRotation == Surface.ROTATION_180) {
+                        axisX = SensorManager.AXIS_MINUS_X; axisY = SensorManager.AXIS_MINUS_Y;
+                    } else if (displayRotation == Surface.ROTATION_270) {
+                        axisX = SensorManager.AXIS_MINUS_Y; axisY = SensorManager.AXIS_X;
+                    }
+                    SensorManager.remapCoordinateSystem(rotation, axisX, axisY, adjusted);
+                    SensorManager.getOrientation(adjusted, orientation);
+                    double heading = (Math.toDegrees(orientation[0]) + 360.0) % 360.0;
+                    final String script = "window.ceNativeCompassHeading && window.ceNativeCompassHeading(" + heading + ");";
+                    runOnUiThread(() -> { if (webView != null) webView.evaluateJavascript(script, null); });
+                }
+                @Override public void onAccuracyChanged(Sensor sensor, int accuracy) { }
+            };
+            boolean registered = compassSensorManager.registerListener(compassSensorListener, rotationSensor, SensorManager.SENSOR_DELAY_UI);
+            if (!registered && webView != null) {
+                webView.evaluateJavascript("window.ceNativeCompassError && window.ceNativeCompassError();", null);
+            }
+        });
+        return true;
+    }
+
+    private void stopNativeCompass() {
+        if (compassSensorManager != null && compassSensorListener != null) {
+            compassSensorManager.unregisterListener(compassSensorListener);
+            compassSensorListener = null;
+        }
+    }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
