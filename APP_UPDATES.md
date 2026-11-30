@@ -243,3 +243,30 @@ The release-gate checklist is maintained in [docs/CANBERRA_EXPLORER_2_0_TEST_PLA
 - Private, fenced, restricted, demolished, reused and unverified sites are labelled accordingly. No entry/access directions or precise pins were added for restricted or unverified sites.
 - Source-data commit: `6f7ad15a3a798777072dadede70dd24979d04af5`.
 - This is a source-data update; deployment and live-app rendering still need verification.
+
+
+## Canberra Explorer 2.1 — development preview (not released)
+
+Status: **IN DEVELOPMENT — do not install as a stable update yet.**
+
+The 2.1 preview branch adds the following app-side features:
+
+- **Advanced category filters:** automatically group research leads into residential/community, industrial, commercial/civic, transport/recreation, heritage/historic and other categories. Existing status filters and sorting remain available.
+- **Personal exploration journal:** record optional visit dates, private field notes and a personal rating for each place. Journal data is stored locally on the device.
+- **Explorer achievements:** local badges for saved places, viewing locations, journaling, timeline research, condition reports and map-pin exploration.
+- **Location condition reports:** record changes such as demolition, redevelopment, occupancy, access changes, safety concerns or duplicate entries. Reports can be shared/exported from the device; they are not yet submitted to a shared Firebase report inbox.
+- **Explorer dashboard:** shows saved places, recorded visits, journal entries, condition reports, recent reports and achievement progress.
+- **Research timeline:** add dated/approximate historical notes and source references to a location. These are user research notes, not automatically verified facts.
+- **Offline readiness information:** explains what is cached and which features still require internet. Existing app-shell and place-directory caching remains; external map tiles and Firebase photo updates are not guaranteed offline.
+- **Shared photo gallery improvements:** retain the existing signed-in Android Firebase gallery, uploader attribution, moderation and reporting flow, with a search field for loaded captions/uploader names.
+
+### Data and privacy notes
+
+- Personal journal entries, timeline notes and condition reports are stored in browser/app local storage on the current device.
+- The standard Canberra Explorer backup now includes journal and condition-report data; the separate export includes those records too.
+- Do not store private access details, security weaknesses, entry instructions or precise information about restricted locations in journal entries or reports.
+- Condition reports are local/shareable only in this preview. A secure shared Firebase report collection, rules deployment and moderation queue are not included.
+- No new Firebase rules are deployed by this preview.
+- The offline status panel is informational; it does not claim that online map tiles or Firebase galleries work offline.
+
+A test APK and preview website must pass their build checks and real-device checks before 2.1 can be promoted to a stable release.
