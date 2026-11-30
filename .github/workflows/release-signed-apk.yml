@@ -13,6 +13,17 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
+      - name: Read app release metadata
+        id: release_meta
+        run: |
+          VERSION_CODE="$(jq -r '.versionCode' version.json)"
+          VERSION_NAME="$(jq -r '.versionName' version.json)"
+          test "$VERSION_CODE" -ge 1
+          test "$VERSION_NAME" != "null"
+          test "$VERSION_NAME" != *preview*
+          echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -37,11 +48,13 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          APP_VERSION_CODE: ${{ steps.release_meta.outputs.version_code }}
+          APP_VERSION_NAME: ${{ steps.release_meta.outputs.version_name }}
         run: |
           test -n "$ANDROID_KEYSTORE_PASSWORD" || (echo "Missing ANDROID_KEYSTORE_PASSWORD repository secret" && exit 1)
           test -n "$ANDROID_KEY_ALIAS" || (echo "Missing ANDROID_KEY_ALIAS repository secret" && exit 1)
           test -n "$ANDROID_KEY_PASSWORD" || (echo "Missing ANDROID_KEY_PASSWORD repository secret" && exit 1)
-          gradle --no-daemon assembleRelease
+          gradle --no-daemon assembleRelease -PappVersionCode="$APP_VERSION_CODE" -PappVersionName="$APP_VERSION_NAME"
           test -f app/build/outputs/apk/release/app-release.apk
 
       - name: Report signing certificate fingerprints
@@ -58,8 +71,8 @@ jobs:
       - name: Publish APK to the latest release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.2.0
-          name: Canberra Explorer 0.2.0
-          target_commitish: main
+          tag_name: v${{ steps.release_meta.outputs.version_name }}
+          name: Canberra Explorer ${{ steps.release_meta.outputs.version_name }}
+          target_commitish: ${{ github.sha }}
           make_latest: true
           files: app/build/outputs/apk/release/app-release.apk
