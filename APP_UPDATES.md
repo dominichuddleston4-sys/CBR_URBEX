@@ -247,7 +247,7 @@ The release-gate checklist is maintained in [docs/CANBERRA_EXPLORER_2_0_TEST_PLA
 
 ## Canberra Explorer 2.1 — live release (30 November 2026)
 
-<badge>LIVE</badge> **Released:** version 2.1 · Android version code 380 · GitHub release tag `v2.1`.
+**LIVE — Released:** version 2.1 · Android version code 380 · GitHub release tag `v2.1`.
 
 - **Latest Android APK:** https://github.com/dominichuddleston4-sys/CBR_URBEX/releases/latest/download/app-release.apk
 - **GitHub release:** https://github.com/dominichuddleston4-sys/CBR_URBEX/releases/tag/v2.1
