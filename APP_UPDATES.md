@@ -278,3 +278,30 @@ The release-gate checklist is maintained in [docs/CANBERRA_EXPLORER_2_0_TEST_PLA
 - Historical timeline entries are user-entered research notes. Verify sources before treating them as factual history.
 - Automated JavaScript validation, signed Android build, test APK build, GitHub Pages deployment and Netlify PR preview passed.
 - Physical Android device testing of the journal, reports, filters, gallery search and offline transitions has not been independently completed in this environment.
+
+## Canberra Explorer 2.2 — development preview (not released)
+
+**Status:** In development on `feature/canberra-explorer-2-2`; the stable 2.1 APK and production site are unchanged until the PR is tested and merged.
+
+### Planned additions in this preview
+
+- Clustered map pins at wider zoom levels, selectable map category layers and a historical map mode.
+- Multi-stop trip planner for up to 10 mapped locations, opening the route in Google Maps. Distances shown in-app are straight-line estimates.
+- Private custom collections for organising saved locations.
+- Field kit with on-demand GPS, device compass, opt-in weather lookup and a locally saved safety checklist.
+- Private before/current/after photography studio with resized local images and side-by-side before/after comparison.
+- Personal source-backed location research checks; these do not change shared directory verification.
+- Local watchlist and locally recorded condition-report counts. Remote push notifications are not enabled.
+- Portable offline field-pack export for selected place notes, personal journal, research checks and personal photos. Map tiles are not included; use the existing Android offline map download separately.
+- Community place suggestions saved locally and exportable for admin review. They are not published or sent to Firebase.
+- Backup/restore extended for the new local collections, trips, photos, checks, submissions, watchlist and safety checklist.
+
+### Privacy and safety
+
+- New personal data is stored locally on the device. No new Firebase writes, Firestore rules or shared location records are introduced.
+- GPS is requested only when the user taps the field-kit button. Weather coordinates are sent to Open-Meteo only after the user taps the weather button.
+- Trip routes use only existing mapped coordinates and open in Google Maps; the in-app distance is not a road-distance estimate.
+- The offline field pack does not include map tiles. Unconfirmed coordinates are omitted.
+- Community suggestions require manual review before they can be added to the public directory. Do not submit private access routes, security details or sensitive exact locations.
+- Physical Android testing and automated CI must pass before this preview is considered ready for release.
+
