@@ -105,6 +105,15 @@ public class OfflineMapActivity extends Activity {
         viewSaved.setText("View selected saved area");
         viewSaved.setOnClickListener(v -> viewSelectedSavedArea());
         controls.addView(viewSaved);
+        LinearLayout mapControls = new LinearLayout(this);
+        mapControls.setGravity(Gravity.CENTER);
+        Button zoomOut = new Button(this); zoomOut.setText("−");
+        zoomOut.setOnClickListener(v -> adjustOfflineZoom(-1.0));
+        Button zoomIn = new Button(this); zoomIn.setText("+");
+        zoomIn.setOnClickListener(v -> adjustOfflineZoom(1.0));
+        mapControls.addView(zoomOut, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        mapControls.addView(zoomIn, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        controls.addView(mapControls);
 
         LinearLayout buttons = new LinearLayout(this);
         buttons.setGravity(Gravity.CENTER);
@@ -255,7 +264,10 @@ public class OfflineMapActivity extends Activity {
                                     error -> runOnUiThread(() -> status.setText("Download stopped, but the partial pack could not be removed: " + error)));
                                 return;
                             }
-                            if (s.isComplete()) region.setDownloadState(OfflineRegion.STATE_INACTIVE);
+                            if (s.isComplete()) {
+                                region.setDownloadState(OfflineRegion.STATE_INACTIVE);
+                                runOnUiThread(() -> { refreshOfflineStatus(); status.setText("Saved " + REGIONS[selected] + " for offline use. Select it above to reopen the area."); });
+                            }
                             String message = s.isComplete()
                                 ? "Saved " + REGIONS[selected] + " for offline use."
                                 : "Downloading " + REGIONS[selected] + ": " + tiles
@@ -304,6 +316,13 @@ public class OfflineMapActivity extends Activity {
                 runOnUiThread(() -> status.setText("Could not read offline map storage: " + error));
             }
         });
+    }
+
+    private void adjustOfflineZoom(double delta) {
+        if (offlineMap == null) return;
+        CameraPosition current = offlineMap.getCameraPosition();
+        double next = Math.max(5.0, Math.min(18.0, current.zoom + delta));
+        offlineMap.setCameraPosition(new CameraPosition.Builder().target(current.target).zoom(next).build());
     }
 
     private void viewSelectedSavedArea() {
