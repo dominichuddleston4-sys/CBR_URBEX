@@ -9,8 +9,8 @@
 - **Latest-release APK URL:** https://github.com/dominichuddleston4-sys/CBR_URBEX/releases/latest/download/app-release.apk
 - **Pull request:** https://github.com/dominichuddleston4-sys/CBR_URBEX/pull/19 — merged 30 November 2026.
 - **Merge commit:** `2630af89dadc46c0239cc0c201d59ce55173bf40`.
-- **Production build and release:** [GitHub Actions run 46404773181](https://github.com/dominichuddleston4-sys/CBR_URBEX/actions/runs/46404773181) — **success**. Inline JavaScript validation, permanent signing-key restoration, signed release APK build, GitHub Release creation and APK upload, update metadata publication, and commit status reporting all completed successfully.
-- **Android version metadata:** `version.json` reports versionCode **389**, versionName **2.2**, and the latest-release APK URL.
+- **Production build and release:** [GitHub Actions run 46406239074](https://github.com/dominichuddleston4-sys/CBR_URBEX/actions/runs/46406239074) — **success**. Inline JavaScript validation, permanent signing-key restoration, signed release APK build, GitHub Release creation and APK upload, update metadata publication, and commit status reporting all completed successfully.
+- **Android version metadata:** `version.json` reports versionCode **390**, versionName **2.2**, and the latest-release APK URL.
 - **Release asset:** GitHub Actions reported `app-release.apk` uploaded successfully to the `v2.2` release. A physical install and runtime check are still pending.
 - **Website:** The GitHub Pages deployment workflow is configured to deploy on pushes to `main`; its deployment completion and the Netlify production URL https://cbrurbex.netlify.app/ could not be independently confirmed in this release check. The PR preview had previously completed successfully at https://deploy-preview-19--cbrurbex.netlify.app/.
 
@@ -41,7 +41,7 @@ The checklist in [the 2.2 test plan](docs/CANBERRA_EXPLORER_2_2_TEST_PLAN.md) is
 
 ### Post-release source polish
 
-A follow-up source commit `902c180ef46a4f6cb56e5ae9525578ff1679a382` updates the app-info label to 2.2, changes the tools badge from preview to release, and aligns the photo studio's saved-photo limit with the eight photos restored on startup. That commit was pushed after production build run 46404773181; it is not represented as part of that APK unless a subsequent production build is confirmed.
+A follow-up source commit `902c180ef46a4f6cb56e5ae9525578ff1679a382` updates the app-info label to 2.2, changes the tools badge from preview to release, and aligns photo saving with the eight-photo local retention limit. The follow-up production build [run 46406239074](https://github.com/dominichuddleston4-sys/CBR_URBEX/actions/runs/46406239074) succeeded with versionCode 390 and uploaded the refreshed `v2.2` APK.
 
 ---
 
