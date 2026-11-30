@@ -1,5 +1,16 @@
 # Canberra Explorer — App Update Log
 
+## Maintenance audit — 30 November 2026
+
+- Checked the default-branch Android Gradle configuration, Firebase configuration, Android manifest, native map activities, APK workflow, Pages deployment workflow, release metadata, latest GitHub release and recent Actions history.
+- **Current update metadata:** `version.json` reports versionCode 361, versionName `2.0½`, and the latest-release APK URL. The previous current-release summary incorrectly said versionCode 240; corrected below. The release workflow uses the GitHub Actions run number as the Android versionCode, so the metadata should be checked against the corresponding build run for each future release.
+- **Latest published release:** GitHub still identifies `v2.0½` as latest. Its APK asset is uploaded (55,394,586 bytes; SHA-256 `49c264e0d14a35722ed241aad002449ad3f27f14841f8ac72dc571b4a8139339`). This verifies the release asset exists, not that it installs or works on a phone.
+- **Recent website deployment:** GitHub Pages build/deployment run 281 completed successfully on 27 November 2026. The separate deploy-pages workflow was also present in the recent Actions history. Netlify was not verified.
+- **Source review:** Android Firebase/Google sign-in setup, MapLibre offline-map activity, launcher activity and map bridge are present. Offline area download code exists, but offline directions are not implemented. No physical-device or airplane-mode test was run in this maintenance pass.
+- **Known workflow risk:** the signed APK workflow publishes to the existing tag name `v2.0½` for main-branch builds and uses the run number as versionCode. Do not start a production build until the release-tag/update behaviour is deliberately checked; a new production release should not silently overwrite an existing release asset.
+- **Not changed:** no Android runtime code, Firebase rules, location records, public release assets, or live website files were modified during this audit. No new APK was published.
+- **Next verification gate:** run the signed APK workflow on a non-production test branch/artifact path, verify the APK signature and versionCode, then install it on the target Android phone and test Google sign-in, map loading, Settings/themes, offline area download/reopen in airplane mode, and app update behaviour before publishing.
+
 This document is the running release record for the Canberra Explorer Android app in the
 [CBR_URBEX GitHub repository](https://github.com/dominichuddleston4-sys/CBR_URBEX).
 
@@ -8,7 +19,7 @@ or user/device testing. Keep planned features separate from features confirmed a
 
 ## Current published release
 
-- **Version:** v2.0½ (Android versionCode 240).
+- **Version:** v2.0½ (Android versionCode 361, confirmed by `version.json` on 30 November 2026).
 - **Published:** 13 November 2026 at 10:51:50 Canberra time (GitHub publication timestamp: 12 November 2026 at 23:51:50 UTC).
 - **APK:** [Download app-release.apk](https://github.com/dominichuddleston4-sys/CBR_URBEX/releases/download/v2.0%C2%BD/app-release.apk)
 - **APK asset:** Uploaded and publicly available; 55,394,589 bytes (about 52.8 MiB).
