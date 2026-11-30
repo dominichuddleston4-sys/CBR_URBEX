@@ -50,9 +50,9 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
+          const scripts = html.split('<script>').slice(1).map(chunk => chunk.split('</script>')[0]);
           if (!scripts.length) throw new Error('No inline app script found');
-          scripts.forEach((match, index) => new Function(match[1]));
+          scripts.forEach((source) => new Function(source));
           for (const id of ['ceDashboard', 'categoryFilter', 'ceJournalModal', 'ceConditionModal', 'gallerySearch']) {
             if (!html.includes('id="' + id + '"')) throw new Error('Missing 2.1 feature anchor: ' + id);
           }
