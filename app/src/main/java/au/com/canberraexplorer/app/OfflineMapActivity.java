@@ -45,6 +45,9 @@ public class OfflineMapActivity extends Activity {
     private OfflineManager offlineManager;
     private TextView status;
     private Spinner regionPicker;
+    private Spinner savedAreaPicker;
+    private java.util.ArrayList<OfflineRegion> savedRegions = new java.util.ArrayList<>();
+    private org.maplibre.android.maps.MapLibreMap offlineMap;
     private OfflineRegion activeRegion;
 
     private static final String[] REGIONS = {
@@ -95,6 +98,22 @@ public class OfflineMapActivity extends Activity {
         regionPicker.setAdapter(new ArrayAdapter<>(this,
             android.R.layout.simple_spinner_dropdown_item, REGIONS));
         controls.addView(regionPicker);
+        savedAreaPicker = new Spinner(this);
+        savedAreaPicker.setPrompt("Saved offline areas");
+        controls.addView(savedAreaPicker);
+        Button viewSaved = new Button(this);
+        viewSaved.setText("View selected saved area");
+        viewSaved.setOnClickListener(v -> viewSelectedSavedArea());
+        controls.addView(viewSaved);
+        LinearLayout mapControls = new LinearLayout(this);
+        mapControls.setGravity(Gravity.CENTER);
+        Button zoomOut = new Button(this); zoomOut.setText("−");
+        zoomOut.setOnClickListener(v -> adjustOfflineZoom(-1.0));
+        Button zoomIn = new Button(this); zoomIn.setText("+");
+        zoomIn.setOnClickListener(v -> adjustOfflineZoom(1.0));
+        mapControls.addView(zoomOut, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        mapControls.addView(zoomIn, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        controls.addView(mapControls);
 
         LinearLayout buttons = new LinearLayout(this);
         buttons.setGravity(Gravity.CENTER);
@@ -125,6 +144,7 @@ public class OfflineMapActivity extends Activity {
         mapView.onCreate(savedInstanceState);
         mapView.getMapAsync(map -> {
             String placesGeoJson = getIntent().getStringExtra("places_geojson");
+            offlineMap = map;
             map.setStyle(new Style.Builder().fromUri(STYLE_URL), style -> addPlacePins(style, placesGeoJson));
             map.setCameraPosition(new CameraPosition.Builder()
                 .target(new LatLng(-35.28, 149.13)).zoom(10.0).build());
@@ -220,6 +240,9 @@ public class OfflineMapActivity extends Activity {
         try {
             JSONObject json = new JSONObject();
             json.put("name", REGIONS[selected]);
+            json.put("minLat", b[0]); json.put("minLon", b[1]);
+            json.put("maxLat", b[2]); json.put("maxLon", b[3]);
+            json.put("zoom", 10.0);
             metadata = json.toString().getBytes(StandardCharsets.UTF_8);
         } catch (Exception e) {
             status.setText("Could not prepare the offline area.");
@@ -241,7 +264,10 @@ public class OfflineMapActivity extends Activity {
                                     error -> runOnUiThread(() -> status.setText("Download stopped, but the partial pack could not be removed: " + error)));
                                 return;
                             }
-                            if (s.isComplete()) region.setDownloadState(OfflineRegion.STATE_INACTIVE);
+                            if (s.isComplete()) {
+                                region.setDownloadState(OfflineRegion.STATE_INACTIVE);
+                                runOnUiThread(() -> { refreshOfflineStatus(); status.setText("Saved " + REGIONS[selected] + " for offline use. Select it above to reopen the area."); });
+                            }
                             String message = s.isComplete()
                                 ? "Saved " + REGIONS[selected] + " for offline use."
                                 : "Downloading " + REGIONS[selected] + ": " + tiles
@@ -269,23 +295,58 @@ public class OfflineMapActivity extends Activity {
     private void refreshOfflineStatus() {
         offlineManager.listOfflineRegions(new OfflineManager.ListOfflineRegionsCallback() {
             @Override public void onList(OfflineRegion[] regions) {
-                if (regions == null || regions.length == 0) {
-                    status.setText("No offline areas saved yet.");
-                    return;
-                }
-                java.util.ArrayList<String> names = new java.util.ArrayList<>();
-                for (OfflineRegion region : regions) {
-                    try {
-                        names.add(new JSONObject(new String(region.getMetadata(), StandardCharsets.UTF_8)).optString("name", "Saved area"));
-                    } catch (Exception ignored) { names.add("Saved area"); }
-                }
-                status.setText(regions.length + " offline area(s) saved: " + android.text.TextUtils.join(", ", names) + ".");
-
+                runOnUiThread(() -> {
+                    savedRegions.clear();
+                    java.util.ArrayList<String> names = new java.util.ArrayList<>();
+                    if (regions != null) {
+                        for (OfflineRegion region : regions) {
+                            savedRegions.add(region);
+                            try { names.add(new JSONObject(new String(region.getMetadata(), StandardCharsets.UTF_8)).optString("name", "Saved area")); }
+                            catch (Exception ignored) { names.add("Saved area"); }
+                        }
+                    }
+                    savedAreaPicker.setAdapter(new ArrayAdapter<>(OfflineMapActivity.this,
+                        android.R.layout.simple_spinner_dropdown_item, names.isEmpty()
+                            ? java.util.Collections.singletonList("No saved areas") : names));
+                    status.setText(savedRegions.isEmpty() ? "No offline areas saved yet. Download an area while online." :
+                        savedRegions.size() + " offline area(s) saved: " + android.text.TextUtils.join(", ", names) + ". Select one above and tap View selected saved area. If offline, only previously downloaded map tiles will appear.");
+                });
             }
             @Override public void onError(String error) {
-                status.setText("Could not read offline map storage: " + error);
+                runOnUiThread(() -> status.setText("Could not read offline map storage: " + error));
             }
         });
+    }
+
+    private void adjustOfflineZoom(double delta) {
+        if (offlineMap == null) return;
+        CameraPosition current = offlineMap.getCameraPosition();
+        double next = Math.max(5.0, Math.min(18.0, current.zoom + delta));
+        offlineMap.setCameraPosition(new CameraPosition.Builder().target(current.target).zoom(next).build());
+    }
+
+    private void viewSelectedSavedArea() {
+        int selected = savedAreaPicker.getSelectedItemPosition();
+        if (selected < 0 || selected >= savedRegions.size()) {
+            status.setText("Download an offline area first, then select it here.");
+            return;
+        }
+        try {
+            JSONObject metadata = new JSONObject(new String(savedRegions.get(selected).getMetadata(), StandardCharsets.UTF_8));
+            if (metadata.has("minLat") && metadata.has("minLon") && metadata.has("maxLat") && metadata.has("maxLon")) {
+                double south = metadata.getDouble("minLat"), west = metadata.getDouble("minLon");
+                double north = metadata.getDouble("maxLat"), east = metadata.getDouble("maxLon");
+                double centerLat = (south + north) / 2.0, centerLon = (west + east) / 2.0;
+                double zoom = metadata.optDouble("zoom", 10.0);
+                if (offlineMap != null) offlineMap.setCameraPosition(new CameraPosition.Builder()
+                    .target(new LatLng(centerLat, centerLon)).zoom(zoom).build());
+                status.setText("Showing " + metadata.optString("name", "saved area") + ". Previously downloaded tiles should remain available without internet.");
+            } else {
+                status.setText("This is an older offline pack. The map opens at Canberra; choose a new download to enable saved-area navigation.");
+            }
+        } catch (Exception error) {
+            status.setText("Could not open that saved area: " + error.getMessage());
+        }
     }
 
     private interface DeleteErrorCallback { void onError(String error); }
@@ -307,8 +368,8 @@ public class OfflineMapActivity extends Activity {
                 final int[] remaining = {regions.length};
                 for (OfflineRegion region : regions) {
                     deleteRegion(region, () -> {
-                        if (--remaining[0] == 0) runOnUiThread(() -> status.setText(
-                            "All offline areas deleted. The online map is unchanged."));
+                        if (--remaining[0] == 0) runOnUiThread(() -> { status.setText(
+                            "All offline areas deleted. The online map is unchanged."); refreshOfflineStatus(); });
                     }, error -> runOnUiThread(() -> status.setText("Could not delete offline area: " + error)));
                 }
             }

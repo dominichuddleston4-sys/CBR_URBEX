@@ -1,5 +1,21 @@
 # Canberra Explorer — App Update Log
 
+## Additional feature work — 30 November 2026
+
+- **Nearby discovery:** Added a Nearby filter that requests the device's location only after the user taps it, then sorts entries with verified coordinates by straight-line distance. Entries without coordinates are not assigned guessed distances.
+- **Recently viewed:** Remembers the last 30 places opened from the list, photo gallery or map pins on this device.
+- **Photo galleries:** Kept the existing signed-in Android upload, approval, reporting and moderation flow; added lazy image decoding/loading and an accessible full-size photo preview.
+- **Map controls:** Added nearby, zoom-in and zoom-out controls to the main map. The native offline map now lists saved areas, lets the user reopen a saved area using its saved bounds, and includes zoom controls.
+- **Offline browsing:** Updated the service worker to retain the app shell and place data more reliably while offline, and to avoid caching third-party, authentication, Firebase or photo responses. The native offline map still requires an online download first; offline turn-by-turn directions are not included.
+- **Performance:** Added debounced search, cached normalized search text, and incremental rendering in batches of 60 locations.
+- **Release status:** These additions remain on the feature branch pending CI. No production release or live APK was published. Location permission prompts, Firebase photo workflows, and airplane-mode map use still need real-device verification.
+
+## Unreleased add-ons — 30 November 2026
+
+- **Share a place:** Added a Share action to each location card. On supported phones it opens the system share sheet; otherwise it copies a concise place summary to the clipboard. The shared text includes the location name, area, status, app link and a reminder to verify lawful access. It deliberately does not add coordinates or private access instructions.
+- **Backup restore:** Expanded the theme allow-list so Arctic Frost, Crimson Night and Retro Arcade restore correctly. Also restores the connection-status, compact-card and haptic-feedback preferences that were previously exported but not reapplied.
+- **Release status:** Source changes are on a feature branch and are not live or published. Awaiting pull-request CI. Browser/device behaviour still requires verification; no APK release has been created.
+
 ## Maintenance audit — 30 November 2026
 
 - Checked the default-branch Android Gradle configuration, Firebase configuration, Android manifest, native map activities, APK workflow, Pages deployment workflow, release metadata, latest GitHub release and recent Actions history.
