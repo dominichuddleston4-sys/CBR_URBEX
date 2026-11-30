@@ -1,5 +1,11 @@
 # Canberra Explorer — App Update Log
 
+## Unreleased add-ons — 30 November 2026
+
+- **Share a place:** Added a Share action to each location card. On supported phones it opens the system share sheet; otherwise it copies a concise place summary to the clipboard. The shared text includes the location name, area, status, app link and a reminder to verify lawful access. It deliberately does not add coordinates or private access instructions.
+- **Backup restore:** Expanded the theme allow-list so Arctic Frost, Crimson Night and Retro Arcade restore correctly. Also restores the connection-status, compact-card and haptic-feedback preferences that were previously exported but not reapplied.
+- **Release status:** Source changes are on a feature branch and are not live or published. Awaiting pull-request CI. Browser/device behaviour still requires verification; no APK release has been created.
+
 ## Maintenance audit — 30 November 2026
 
 - Checked the default-branch Android Gradle configuration, Firebase configuration, Android manifest, native map activities, APK workflow, Pages deployment workflow, release metadata, latest GitHub release and recent Actions history.
