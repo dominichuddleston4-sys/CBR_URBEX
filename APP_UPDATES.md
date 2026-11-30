@@ -283,6 +283,10 @@ The release-gate checklist is maintained in [docs/CANBERRA_EXPLORER_2_0_TEST_PLA
 
 **Status:** In development on `feature/canberra-explorer-2-2`; the stable 2.1 APK and production site are unchanged until the PR is tested and merged.
 
+- **Pull request:** https://github.com/dominichuddleston4-sys/CBR_URBEX/pull/19
+- **Test build:** GitHub Actions run https://github.com/dominichuddleston4-sys/CBR_URBEX/actions/runs/46402558860 passed; 2.2-test APK artifact `15371006353` is available until 14 December 2026.
+- **Preview website:** https://deploy-preview-19--cbrurbex.netlify.app/ (deployment passed).
+
 ### Planned additions in this preview
 
 - Clustered map pins at wider zoom levels, selectable map category layers and a historical map mode.
