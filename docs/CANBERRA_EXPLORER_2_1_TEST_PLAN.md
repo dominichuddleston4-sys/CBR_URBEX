@@ -3,7 +3,7 @@
 Status: **RELEASED — 30 November 2026**  
 Android release: version 2.1, version code 380. The PR test APK was version 2.1-test, version code 379. Manual device verification remains outstanding.
 
-## Implemented preview scope
+## Released feature scope
 
 - Advanced location category filter, preserving existing status filter, search and sort.
 - Personal per-location journal: optional visit dates, notes and 1–5 rating.
@@ -23,7 +23,7 @@ Android release: version 2.1, version code 380. The PR test APK was version 2.1-
 - [x] Netlify deploy preview completed successfully.
 - [x] GitHub Pages production deployment succeeded; signed 2.1 release published and version.json reports version code 380.
 
-## Manual functional checks (required before release)
+## Manual functional checks (outstanding post-release verification)
 
 ### Filters and dashboard
 - [ ] Category choices populate from seed and remotely loaded places.
