@@ -649,5 +649,14 @@
     "status": "Formerly abandoned office towers — adaptive reuse and reoccupation underway; not a current abandoned-site recommendation",
     "notes": "The two mid-1960s office towers were abandoned from around 2010 and became a well-known derelict Woden landmark. Doma Group's current project information describes adaptive reuse of the towers as apartments with new retail and commercial uses; commercial listings show tenancies in the precinct. Include for urban-development and former-urbex history only, not as a currently abandoned building. Do not enter construction or private areas. Checked 28 Nov 2026. Sources: https://www.abc.net.au/news/specials/curious-canberra/2018-02-19/abandoned-alexander-albemarle-buildings-in-woden/9451240 ; https://domagroup.com.au/news/the-alexander-and-albemarle-buildings-are-undergoing-a-rebirth ; https://www.realcommercial.com.au/leased/phillip-act/",
     "confirmedLocation": true
+  },
+  {
+    "name": "39 David Street — Overgrown Vacant Property",
+    "area": "39 David Street, O'Connor ACT 2602 — map pin marks the property; visit only within the permission granted and follow its limits.",
+    "status": "Possible abandoned / vacant residential property — overgrown and apparently empty (user observation); not independently confirmed",
+    "lat": -35.26300966,
+    "lon": 149.12626228,
+    "notes": "Added following the contributor's report that permission to list the location has been obtained. The contributor reports that the property appears empty and the grounds are overgrown; vacancy and abandonment have not been independently verified. Residential property: permission to list does not automatically grant entry or photography rights, so follow the landholder's specific permission and do not enter any area outside it. Coordinates are address-level reference coordinates, not a surveyed entrance point. Address and property type cross-checked against public property/address listings. Sources: https://www.yardize.com/en/au/act/oconnor/39-david-street/ ; https://www.property.com.au/act/oconnor-2602/david-st/39-pid-1905297/",
+    "confirmedLocation": false
   }
 ]
