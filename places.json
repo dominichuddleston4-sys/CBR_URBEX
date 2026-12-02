@@ -653,10 +653,10 @@
   {
     "name": "39 David Street — Overgrown Vacant Property",
     "area": "39 David Street, O'Connor ACT 2602 — map pin marks the property; visit only within the permission granted and follow its limits.",
-    "status": "Possible abandoned / vacant residential property — overgrown and apparently empty (user observation); not independently confirmed",
+    "status": "Verified address / map location — possible vacant or neglected residential property; abandonment not independently confirmed",
     "lat": -35.26300966,
     "lon": 149.12626228,
-    "notes": "Added following the contributor's report that permission to list the location has been obtained. The contributor reports that the property appears empty and the grounds are overgrown; vacancy and abandonment have not been independently verified. Residential property: permission to list does not automatically grant entry or photography rights, so follow the landholder's specific permission and do not enter any area outside it. Coordinates are address-level reference coordinates, not a surveyed entrance point. Address and property type cross-checked against public property/address listings. Sources: https://www.yardize.com/en/au/act/oconnor/39-david-street/ ; https://www.property.com.au/act/oconnor-2602/david-st/39-pid-1905297/",
-    "confirmedLocation": false
+    "notes": "The street address and mapped property location are verified against ACT Government Archives tenancy-register records (Section 40, Block 5) and public property/address records. The contributor reports that the house appears empty and the grounds are overgrown, and says permission to list it has been obtained. These observations do not independently prove that the property is abandoned or currently unoccupied. Residential property: listing permission does not automatically grant entry or photography rights; follow the landholder's specific permission and do not enter any area outside it. Coordinates are address-level reference coordinates, not a surveyed entrance point. Sources: https://www.archives.act.gov.au/featured/tenancy_registers/oconnor ; https://www.property.com.au/act/oconnor-2602/david-st/39-pid-1905297/ ; https://www.yardize.com/en/au/act/oconnor/39-david-street/",
+    "confirmedLocation": true
   }
 ]
