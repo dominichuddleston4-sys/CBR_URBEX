@@ -658,5 +658,41 @@
     "lon": 149.12626228,
     "notes": "The street address and mapped property location are verified against ACT Government Archives tenancy-register records (Section 40, Block 5) and public property/address records. The contributor reports that the house appears empty and the grounds are overgrown, and says permission to list it has been obtained. These observations do not independently prove that the property is abandoned or currently unoccupied. Residential property: listing permission does not automatically grant entry or photography rights; follow the landholder's specific permission and do not enter any area outside it. Coordinates are address-level reference coordinates, not a surveyed entrance point. Sources: https://www.archives.act.gov.au/featured/tenancy_registers/oconnor ; https://www.property.com.au/act/oconnor-2602/david-st/39-pid-1905297/ ; https://www.yardize.com/en/au/act/oconnor/39-david-street/",
     "confirmedLocation": true
+  },
+  {
+    "name": "Former Civic Early Childhood Centre",
+    "area": "Canberra City — former Civic Early Childhood Centre site; exact parcel/pin not published here; view from public streets only.",
+    "status": "Former government childcare facility — impaired and not in active use; demolition planning underway for 2026–27",
+    "lat": null,
+    "lon": null,
+    "confirmedLocation": true,
+    "notes": "The ACT Government identified the Former Civic Early Childhood Centre as an impaired government-owned community facility in its August 2026 answer to the Estimates Committee and said planning was underway for demolition in 2026–27. The public record confirms the facility/site identity and inactive/impaired status, but does not establish that an intact building remains today or that the site is accessible. Historical/research entry only; do not enter the property or any demolition/construction area. Exact parcel and pin withheld pending authoritative location confirmation. Source: https://www.parliament.act.gov.au/__data/assets/pdf_file/0003/3117765/QON-287-Answer-iCBR-Vacant-Government-owned-Buildings-EMERSON.pdf"
+  },
+  {
+    "name": "Former Woden Community and Lollipop Children's Centre",
+    "area": "Phillip / Woden — former government community facility; exact parcel/pin not published here; public-road viewing only.",
+    "status": "Impaired former community / childcare facility — reported unsuitable for tenanting; future use under consideration",
+    "lat": null,
+    "lon": null,
+    "confirmedLocation": true,
+    "notes": "The ACT Government identified the former Woden Community and Lollipop Children's Centre in Phillip as an impaired government-owned building, not suitable for tenanting, in its August 2026 Estimates Committee answer. The Government said it was preparing advice on future use; no public access or current occupancy is confirmed. This is a former-facility research entry, not a confirmed accessible abandoned building. Do not enter the site or approach secured areas. Exact parcel and pin withheld pending authoritative location confirmation. Sources: https://www.parliament.act.gov.au/__data/assets/pdf_file/0003/3117765/QON-287-Answer-iCBR-Vacant-Government-owned-Buildings-EMERSON.pdf ; https://wcs.org.au/news/wcs-to-close-lollipop-early-learning-centre-operations"
+  },
+  {
+    "name": "Former Richardson Child Care and Education Centre",
+    "area": "Richardson — former Communities at Work childcare facility; exact street address/pin not published here; public-road viewing only.",
+    "status": "Closed childcare centre — ACT Government plans minor upgrades before offering the facility for community tenancy",
+    "lat": null,
+    "lon": null,
+    "confirmedLocation": true,
+    "notes": "Communities at Work announced that the Richardson Child Care and Education Centre would close on 27 February 2026. In its August 2026 Estimates Committee answer, the ACT Government said minor capital upgrades were planned before the property would be offered to potential community tenants at subsidised rent. This is a former-use / transition lead, not a confirmed abandoned building; future community occupation is intended. Do not enter or assume it remains vacant. Exact address and pin withheld pending authoritative parcel confirmation. Sources: https://region.com.au/questions-raised-about-why-communities-at-works-richardson-childcare-centre-has-to-close/931645/ ; https://www.parliament.act.gov.au/__data/assets/pdf_file/0003/3117765/QON-287-Answer-iCBR-Vacant-Government-owned-Buildings-EMERSON.pdf"
+  },
+  {
+    "name": "Dickson Section 72 — Vacant / Disused Opportunity Sites",
+    "area": "Section 72, Dickson — precinct bounded by Antill Street, Cowper Street and Hawdon Place; public streets only; no individual block pin.",
+    "status": "Urban renewal precinct with vacant/disused opportunity land — not a single abandoned building; redevelopment planning ongoing",
+    "lat": null,
+    "lon": null,
+    "confirmedLocation": true,
+    "notes": "The ACT Government's YourSay project page identifies three vacant or disused opportunity sites within Section 72 Dickson: Blocks 6 and 25 are government-owned and Block 22 is privately leased by the Salvation Army. The same official project information says the vacant building formerly on Block 22 was demolished in 2021, so this entry describes the precinct/opportunity land, not a standing abandoned building. The wider area also includes active community, recreation and commercial uses. Do not enter fenced lots or worksites; view only from public streets. No precise pin supplied because this is a multi-block precinct with mixed ownership and uses. Sources: https://yoursayconversations.act.gov.au/dickson-section-72 ; https://yoursayconversations.act.gov.au/dickson-section-72/section-72-urban-renewal ; https://www.cmtedd.act.gov.au/open_government/inform/act_government_media_releases/barr/2024/city-renewal-authority-precinct-expansion"
   }
 ]
