@@ -1,5 +1,16 @@
 # Canberra Explorer — App Update Log
 
+## Current release: v3.1.3 — 9 December 2026
+
+**Status:** Prepared to publish after automated website and signed-APK workflows pass. Physical Android-device testing is still required.
+
+- **Version metadata:** versionCode **435**, versionName **3.1.3**.
+- Added an interactive street map directly inside the **Drains** tab.
+- The map shows four broad district reference markers: North / Belconnen, East / Majura, Central / Inner Canberra and South / Tuggeranong.
+- Markers are deliberately general area references only; no underground alignments, entry points, manholes or access routes are shown.
+- Added safety text to the map and marker popups. Map tiles require an internet connection.
+- Bumped the service-worker cache from v43 to v44 so installed PWA users fetch the new map view.
+
 ## Current release: v3.1.2 — 9 December 2026
 
 **Status:** Prepared to publish after website and signed APK workflows pass. Physical Android-device testing is still required.
