@@ -953,5 +953,345 @@
     "status": "Off-market property research lead — vacancy, abandonment and current condition not verified",
     "notes": "This address appeared in an off-market property list surfaced during earlier Canberra Explorer research. Off-market status does not establish that a property is vacant, abandoned, derelict, available to visit or suitable for urbex. Treat as an unverified research lead only. Do not approach occupants, enter private land or publish photos identifying residents. Recheck current public property records and obtain property-owner permission before any visit. No coordinates added because property condition and lawful viewing/access point have not been verified.",
     "confirmedLocation": false
+  },
+  {
+    "name": "Guy Fawkes",
+    "area": "Canberra — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Sewer pipe",
+    "area": "Weston Creek / Yarralumla area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Delotarium",
+    "area": "Gungahlin area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Lyneham",
+    "area": "Lyneham area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Pain",
+    "area": "Gungahlin area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Gold Creek",
+    "area": "Gungahlin area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Cavemens",
+    "area": "North Canberra area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Baz",
+    "area": "Woden / Tuggeranong area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "The Cage",
+    "area": "Canberra central area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Sick Puppys",
+    "area": "Weston Creek area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Mitchell",
+    "area": "Mitchell area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Teaser",
+    "area": "Weston Creek area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Froggy",
+    "area": "Belconnen area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Gurgler",
+    "area": "Weston Creek area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Belconnen",
+    "area": "Belconnen area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Gross Tomb",
+    "area": "Belconnen area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Fireflys",
+    "area": "Tuggeranong area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Erindale",
+    "area": "Tuggeranong area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Secret Squirrels",
+    "area": "Tuggeranong area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Redback",
+    "area": "Weston / Woden area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "WVH",
+    "area": "Weston / Woden area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Blue main",
+    "area": "Weston / Woden area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Batcave",
+    "area": "Canberra central area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Hughes",
+    "area": "Woden area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Issacs",
+    "area": "Woden area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Kippax",
+    "area": "Belconnen area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "FILs",
+    "area": "Canberra central area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "LD",
+    "area": "Belconnen area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "FF",
+    "area": "Tuggeranong area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Drakeford Drain",
+    "area": "Tuggeranong area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Adelaide Avenue Crossing",
+    "area": "Yarralumla area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Campbell Main Drain",
+    "area": "Campbell area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Gundaroo Drive Drain",
+    "area": "Gungahlin area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Jerra",
+    "area": "Jerrabomberra / ACT border area — general area only; no access point, route or entry instructions included.",
+    "status": "Drain research lead — condition and lawful public access not verified",
+    "notes": "Imported from the user-provided Sigma KML map. The source contains historic exploration notes, some describing hazardous or restricted underground infrastructure. This public test entry intentionally omits exact coordinates, entry points, routes and access instructions. Do not enter stormwater infrastructure; view only from lawful public areas. Research lead only; not an invitation to enter.",
+    "category": "Drains",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
   }
 ]
