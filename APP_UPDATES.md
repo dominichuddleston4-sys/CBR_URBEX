@@ -1,5 +1,15 @@
 # Canberra Explorer — App Update Log
 
+## Upcoming release: v3.1 — 9 December 2026
+
+- Added a dedicated **Abandoned Places** tab with its own map filter.
+- Categorised the existing Yarralumla Brickworks, former Mugga Lane Zoo and brickworks cottages records in the abandoned-site tab.
+- Added one broad Majura-area historical ammunition-bunker research marker for the three bunker entries in the supplied KML. Individual bunker positions, entrances and access details are deliberately omitted.
+- The existing Belconnen mine-adit lead remains general-area only. The old sewage-works entry was not imported because the KML says the site is now a lake.
+- Unverified sites remain research leads; no access or safety claim is made.
+
+
+
 ## Current release: v3.0.1 — 9 December 2026
 
 **Status:** Drain map update prepared for automated build and deployment. Physical Android/device testing has not been performed.
