@@ -4,7 +4,8 @@
     "area": "Section 102 Block 1, Yarralumla ACT 2600 — Denman Street vicinity; historic industrial site; stay on public roads and use only authorised visitor access.",
     "status": "Disused historic industrial site — access not confirmed; permission required",
     "notes": "Historic brickworks established in 1913, production began in 1916 and ceased in 1976. ACT heritage-listed. An ACT Government transport report describes the site as not in operation and notes access was provided off Denman Street; this is not permission to enter and the site may be redeveloped or restricted. View only from public roads unless the land manager confirms lawful public access. No precise pin supplied because visitor access is not confirmed. Checked 12 Nov 2026. Sources: https://www.act.gov.au/__data/assets/pdf_file/0009/1945872/canberra-brickworks-precinct-conservation-management-plan-2021-volume-1.pdf ; https://www.legislation.act.gov.au/DownloadFile/di/2021-195/current/PDF/2021-195.PDF ; https://dafinder.blob.core.windows.net/dadocuments/DOCs/TRAFFICREPORT-202342069-01.pdf",
-    "confirmedLocation": true
+    "confirmedLocation": true,
+    "category": "Abandoned Places"
   },
   {
     "name": "Callam Offices (Former Woden TAFE Complex)",
@@ -368,7 +369,8 @@
     "area": "Symonston — former zoo land near Mugga Lane; private property; exact address and pin withheld.",
     "status": "Former private zoo — closed around 2002; little evidence remained by 2021; redevelopment approval/review history exists; current works and condition unverified",
     "confirmedLocation": true,
-    "notes": "The site operated as Canberra Wildlife Gardens from 1979 and later as Mugga Lane Zoo; it closed around 2002. A 2008 local report described abandoned enclosures and dumped material including syringes, but this is historical reporting and does not establish current hazards. A 2021 report said little evidence of the zoo remained. A private crematorium proposal for the Symonston site was conditionally approved and then challenged in ACAT in 2024; no current construction status was confirmed. Private land: no entry or approach beyond public roads. Treat any residual debris as potentially unsafe; current site hazards have not been surveyed publicly. Checked 26 Nov 2026. Sources: https://region.com.au/ghost-zoo-the-wreckage-on-mugga-lane/8028/ ; https://region.com.au/plans-lodged-for-private-crematorium-on-south-side/494709/ ; https://region.com.au/group-faces-legal-hurdle-in-bid-to-overturn-crematorium-approval/734943/ ; https://www.acat.act.gov.au/__data/assets/pdf_file/0005/2460443/COLLETT-and-ORS-v-ACT-PLANNING-AND-LAND-AUTHORITY-2024-ACAT-39.pdf"
+    "notes": "The site operated as Canberra Wildlife Gardens from 1979 and later as Mugga Lane Zoo; it closed around 2002. A 2008 local report described abandoned enclosures and dumped material including syringes, but this is historical reporting and does not establish current hazards. A 2021 report said little evidence of the zoo remained. A private crematorium proposal for the Symonston site was conditionally approved and then challenged in ACAT in 2024; no current construction status was confirmed. Private land: no entry or approach beyond public roads. Treat any residual debris as potentially unsafe; current site hazards have not been surveyed publicly. Checked 26 Nov 2026. Sources: https://region.com.au/ghost-zoo-the-wreckage-on-mugga-lane/8028/ ; https://region.com.au/plans-lodged-for-private-crematorium-on-south-side/494709/ ; https://region.com.au/group-faces-legal-hurdle-in-bid-to-overturn-crematorium-approval/734943/ ; https://www.acat.act.gov.au/__data/assets/pdf_file/0005/2460443/COLLETT-and-ORS-v-ACT-PLANNING-AND-LAND-AUTHORITY-2024-ACAT-39.pdf",
+    "category": "Abandoned Places"
   },
   {
     "name": "Former NAB / Kowalski Offices — London Circuit",
@@ -627,7 +629,8 @@
     "area": "39 Bentham Street and 33 Hutchins Street, Yarralumla ACT 2600 — former brickworks workers' cottage precinct; private redevelopment site; public-road viewing only.",
     "status": "Derelict former workers' housing site — current standing structures and commencement of redevelopment unverified",
     "notes": "The Yarralumla Residents Association identifies the blocks at 39 Bentham Street and 33 Hutchins Street as part of the early-1920s Canberra Brickworks Housing Precinct and describes the site as derelict. The approved development application has had extensions; the latest association update in May 2026 said works were to commence by 9 September 2026. No reliable post-deadline confirmation of works or surviving cottage fabric was located. Include as a historical derelict-site lead only; do not assume intact cottages remain. Private site: view from public roads only, no entry. Checked 28 Nov 2026. Sources: https://www.yarralumlaresidents.org.au/planning-and-development/current/cnr-bentham-and-hutchins-st/ ; https://www.yarralumlaresidents.org.au/planning-and-development/current/canberra-brickworks/",
-    "confirmedLocation": true
+    "confirmedLocation": true,
+    "category": "Abandoned Places"
   },
   {
     "name": "Belconnen Mine — Former Mine Adit",
@@ -1293,5 +1296,15 @@
     "confirmedLocation": false,
     "lat": null,
     "lon": null
+  },
+  {
+    "name": "Historic Ammunition Bunker Sites — Majura Area",
+    "area": "Majura / Canberra Airport district — general area reference only; individual bunker positions are not shown.",
+    "status": "Historical bunker research lead — exact sites, current condition and public access unverified",
+    "notes": "The user-provided KML contains three entries labelled Ammo Bunker. This entry groups them into one broad-area research marker; individual bunker coordinates, entrances and access routes are intentionally omitted. The KML alone does not verify current condition, ownership, public access or safety. Treat as a historical research lead only. Do not enter bunkers or fenced/restricted land; use authorised public heritage access only.",
+    "category": "Abandoned Places",
+    "confirmedLocation": false,
+    "lat": -35.32,
+    "lon": 149.19
   }
 ]
