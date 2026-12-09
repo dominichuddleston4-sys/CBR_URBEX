@@ -1,5 +1,15 @@
 # Canberra Explorer — App Update Log
 
+## Next release: v3.1.4 — 9 December 2026
+
+- Replaced the Drains tab's standard street basemap with an OpenTopoMap terrain layer to give it a Hema-inspired topographic look, including terrain shading and contour detail.
+- Styled the broad district markers in forest green with a light sand-coloured outline.
+- Clearly labels the layer as Hema-inspired; it does not use Hema's proprietary map data or imply endorsement.
+- Retained broad district-only markers, safety warnings and no underground routes or access points.
+- Includes visible OpenTopoMap, OpenStreetMap and SRTM attribution; map tiles require internet access.
+- Version metadata: versionCode 436, versionName 3.1.4; service-worker cache v45.
+
+
 ## Current release: v3.1.3 — 9 December 2026
 
 **Status:** Prepared to publish after automated website and signed-APK workflows pass. Physical Android-device testing is still required.
