@@ -1,5 +1,15 @@
 # Canberra Explorer — App Update Log
 
+## Next release: v3.1 — 9 December 2026
+
+- Selecting **Drains** opens a dedicated underground stormwater overview screen.
+- Added a dark, schematic district index for North/Belconnen, East/Majura, Central/Inner Canberra and South/Tuggeranong.
+- The graphic is clearly labelled schematic and not to scale; it does not claim to show actual pipe alignments, connections, depths or access points.
+- Added prominent stormwater danger warnings and guidance to remain on public ground.
+- The existing drain research list remains available below the overview. The normal Canberra map returns when another tab is selected.
+- Version metadata: versionCode **432**, versionName **3.1**.
+
+
 ## Upcoming release: v3.1 — 9 December 2026
 
 - Added a dedicated **Abandoned Places** tab with its own map filter.
