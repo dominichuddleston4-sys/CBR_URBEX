@@ -62,6 +62,17 @@ jobs:
           console.log('Validated ' + scripts.length + ' inline script(s), 2.1 anchors and 2.2 features.');
           NODE
 
+      - name: Read app release metadata
+        id: release_meta
+        run: |
+          VERSION_CODE="$(jq -r '.versionCode' version.json)"
+          VERSION_NAME="$(jq -r '.versionName' version.json)"
+          test "$VERSION_CODE" -ge 1
+          test "$VERSION_NAME" != "null"
+          test "$VERSION_NAME" != *preview*
+          echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -90,8 +101,8 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-          APP_VERSION_CODE: 430
-          APP_VERSION_NAME: ${{ github.ref == 'refs/heads/main' && '3.0' || (github.event.pull_request.head.ref == 'feature/canberra-explorer-2-2' && '2.2-test' || (github.event.pull_request.head.ref == 'feature/canberra-explorer-2-1' && '2.1-test' || (github.ref == 'refs/heads/feature/2.0.5-photo-galleries' && '2.0½-test' || (github.ref == 'refs/heads/release/2-0-half-iphone-menu' && '2.0½-release-test' || (github.ref == 'refs/heads/feature/iphone-matched-android-ui' && '2.0½-iphone-test' || format('1.{0}', github.run_number)))))) }}
+          APP_VERSION_CODE: ${{ steps.release_meta.outputs.version_code }}
+          APP_VERSION_NAME: ${{ steps.release_meta.outputs.version_name }}
           APP_WEB_URL: ${{ github.event.pull_request.number && format('https://deploy-preview-{0}--cbrurbex.netlify.app/', github.event.pull_request.number) || ((github.ref == 'refs/heads/feature/share-place-backup-restore' || github.event.pull_request.head.ref == 'feature/share-place-backup-restore') && 'https://deploy-preview-17--cbrurbex.netlify.app/' || (github.ref == 'refs/heads/feature/2.0.5-photo-galleries' && 'https://deploy-preview-7--cbrurbex.netlify.app/' || (github.ref == 'refs/heads/feature/iphone-matched-android-ui' && 'https://deploy-preview-10--cbrurbex.netlify.app/' || (github.ref == 'refs/heads/release/2-0-half-iphone-menu' && 'https://deploy-preview-11--cbrurbex.netlify.app/' || 'https://dominichuddleston4-sys.github.io/CBR_URBEX/')))) }}
         run: |
           gradle --no-daemon --stacktrace --info -PappVersionCode="$APP_VERSION_CODE" -PappVersionName="$APP_VERSION_NAME" -PappWebUrl="$APP_WEB_URL" assembleRelease
