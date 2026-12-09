@@ -831,9 +831,9 @@ function mapCoordinates(p){
  if(ceCategory(p)==="Drains"){
   const area=String(p.area||"").toLowerCase();
   const drainAreas=[
-   {test:/weston creek\\s*\\/\\s*yarralumla/,label:"Weston Creek / Yarralumla",lat:-35.322,lon:149.07},
-   {test:/weston\\s*\\/\\s*woden/,label:"Weston / Woden",lat:-35.342,lon:149.07},
-   {test:/woden\\s*\\/\\s*tuggeranong/,label:"Woden / Tuggeranong",lat:-35.38,lon:149.105},
+   {test:/weston creek/,label:"Weston Creek / Yarralumla",lat:-35.322,lon:149.07},
+   {test:/weston.*woden/,label:"Weston / Woden",lat:-35.342,lon:149.07},
+   {test:/woden.*tuggeranong/,label:"Woden / Tuggeranong",lat:-35.38,lon:149.105},
    {test:/jerrabomberra|act border/,label:"Jerrabomberra / ACT border",lat:-35.37,lon:149.19},
    {test:/north canberra/,label:"North Canberra",lat:-35.245,lon:149.13},
    {test:/canberra central|canberra.*general/,label:"Canberra central",lat:-35.2807,lon:149.13},
