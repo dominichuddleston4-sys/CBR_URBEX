@@ -1,4 +1,4 @@
-const CACHE_NAME="canberra-explorer-v45";
+const CACHE_NAME="canberra-explorer-v46";
 const APP_SHELL=["./","./index.html","./manifest.json","./icon.svg","./icon-192.png","./icon-512.png","./places.json"];
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)));

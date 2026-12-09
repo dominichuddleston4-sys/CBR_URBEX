@@ -1,5 +1,13 @@
 # Canberra Explorer — App Update Log
 
+## Next release: v3.1.5 — 9 December 2026
+
+- Removed the visible Leaflet branding from the main and Drains map attribution corners.
+- Kept the required basemap credits for OpenTopoMap, OpenStreetMap and SRTM visible.
+- Retained map controls, tiles, markers and drain safety warnings.
+- Bumped the PWA service-worker cache to v46 and version metadata to 3.1.5 (versionCode 437).
+
+
 ## Next release: v3.1.4 — 9 December 2026
 
 - Replaced the Drains tab's standard street basemap with an OpenTopoMap terrain layer to give it a Hema-inspired topographic look, including terrain shading and contour detail.
