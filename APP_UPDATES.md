@@ -1,5 +1,15 @@
 # Canberra Explorer — App Update Log
 
+## Current release: v3.1.2 — 9 December 2026
+
+**Status:** Prepared to publish after website and signed APK workflows pass. Physical Android-device testing is still required.
+
+- **Version metadata:** versionCode **434**, versionName **3.1.2**.
+- Moved the underground stormwater schematic directly below the category tabs so it is immediately visible when **Drains** is selected.
+- Added an explicit hidden-state toggle and deferred scroll until the view is displayed.
+- Bumped the service-worker cache from v42 to v43 so installed PWA users receive the corrected page rather than a stale cached copy.
+- Retained the four broad district panels and prominent danger warning; no underground access points or routes are shown.
+
 ## Next release: v3.1 — 9 December 2026
 
 - Selecting **Drains** opens a dedicated underground stormwater overview screen.
