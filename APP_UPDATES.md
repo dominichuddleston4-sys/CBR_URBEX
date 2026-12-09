@@ -10,6 +10,16 @@
 - Version metadata: versionCode **432**, versionName **3.1**.
 
 
+## Current release: v3.1.1 — 9 December 2026
+
+**Status:** Prepared to publish after automated website and signed-APK workflows pass. Physical Android-device testing is still required.
+
+- **Version metadata:** versionCode **433**, versionName **3.1.1**.
+- Fixed the Drains tab so selecting it scrolls the underground stormwater overview into view instead of leaving it above the current screen position.
+- Made tab selection resilient when triggered from alternate navigation controls.
+- Kept the overview schematic-only: broad districts, no pipe alignments, access points, entrances or underground routes.
+- Retained the prominent warning not to enter stormwater drains.
+
 ## Upcoming release: v3.1 — 9 December 2026
 
 - Added a dedicated **Abandoned Places** tab with its own map filter.
