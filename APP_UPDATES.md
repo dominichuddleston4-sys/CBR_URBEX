@@ -1,5 +1,14 @@
 # Canberra Explorer — App Update Log
 
+## Security hardening — 13 December 2026
+
+- Hardened the Android WebView: disabled local-file/content access, blocked mixed HTTP content, enabled Safe Browsing where supported, disabled third-party cookies and automatic JavaScript window opening.
+- Restricted in-WebView navigation to the official HTTPS app path; non-HTTPS links are blocked and external HTTPS links open outside the app.
+- Tightened Firestore profile validation so display names must be strings of at most 80 characters.
+- Tightened shared-photo metadata validation to reject empty or non-base64 image payloads.
+- Existing Firebase authentication, verified-owner admin checks and signed-in data access rules remain in place.
+- Physical device testing and Firebase Emulator rule tests remain required before calling the security changes fully verified.
+
 ## Prepared release: v3.6 — 12 December 2026
 
 - Added clear keyboard-focus outlines to interactive controls.
