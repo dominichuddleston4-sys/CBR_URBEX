@@ -1,5 +1,17 @@
 # Canberra Explorer — App Update Log
 
+## Security release prepared: v3.7 — 13 December 2026
+
+- Android WebView now disables local-file/content access, mixed HTTP content, third-party cookies and automatic JavaScript windows; Safe Browsing is enabled where supported.
+- WebView top-level navigation is restricted to the trusted HTTPS app path; external HTTPS links open outside the app and non-HTTPS navigation is blocked.
+- Removed the embedded third-party map iframe fallback and added a restrictive frame/object/base-URI Content Security Policy.
+- Firestore profile display names and shared-photo base64 payloads receive stricter validation; the Firestore rules compile in the Firebase Emulator CI check.
+- Pull-request builds now use unsigned debug APKs; Android signing secrets are only used for trusted pushes to main.
+- Release publishing is isolated in a separate job with write access; the build/test job uses read-only repository access.
+- Added weekly Dependabot updates for Gradle and GitHub Actions, plus scheduled CodeQL analysis for Java/Android and JavaScript.
+- Version metadata: versionCode 440, versionName 3.7; PWA service-worker cache v49.
+- Firebase rule deployment and real-device sign-in, gallery, map and admin tests remain outstanding; CI validation alone is not a complete security certification.
+
 ## Security hardening — 13 December 2026
 
 - Hardened the Android WebView: disabled local-file/content access, blocked mixed HTTP content, enabled Safe Browsing where supported, disabled third-party cookies and automatic JavaScript window opening.
