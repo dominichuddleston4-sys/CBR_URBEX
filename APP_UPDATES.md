@@ -1,5 +1,16 @@
 # Canberra Explorer — App Update Log
 
+## Prepared release: v3.1.6 — 12 December 2026
+
+- Added clear keyboard-focus outlines to interactive controls.
+- Increased navigation and button touch targets for easier use on phones.
+- Set form controls to a mobile-friendly text size to reduce accidental browser zoom.
+- Added reduced-motion support for users who prefer less animation.
+- Bumped the PWA service-worker cache to v47 so installed web-app copies can fetch the refreshed shell.
+- Retained existing maps, research leads, Drains safety notices and navigation behaviour.
+- Version metadata: versionCode 438, versionName 3.1.6.
+- Physical Android and iPhone testing is still required after deployment.
+
 ## Next release: v3.1.5 — 9 December 2026
 
 - Removed the visible Leaflet branding from the main and Drains map attribution corners.
