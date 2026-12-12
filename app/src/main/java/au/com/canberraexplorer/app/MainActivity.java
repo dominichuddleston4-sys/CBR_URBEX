@@ -147,6 +147,7 @@ public class MainActivity extends Activity {
         webView.setBackgroundColor(Color.rgb(10, 24, 17));
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
+        settings.setJavaScriptCanOpenWindowsAutomatically(false);
         settings.setSupportMultipleWindows(false);
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
@@ -154,13 +155,25 @@ public class MainActivity extends Activity {
         settings.setLoadWithOverviewMode(true);
         settings.setUseWideViewPort(true);
         settings.setMediaPlaybackRequiresUserGesture(true);
+        // The app loads a trusted HTTPS site; local-file and mixed-content access are not needed.
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(false);
+        settings.setAllowFileAccessFromFileURLs(false);
+        settings.setAllowUniversalAccessFromFileURLs(false);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            settings.setSafeBrowsingEnabled(true);
+        }
+        android.webkit.CookieManager.getInstance().setAcceptThirdPartyCookies(webView, false);
 
         webView.setWebViewClient(new WebViewClient() {
             private boolean openGoogleMaps(String url) {
                 Uri uri = Uri.parse(url);
                 String host = uri.getHost();
+                String path = uri.getPath();
+                if (!"https".equalsIgnoreCase(uri.getScheme())) return false;
                 if (host == null || !(host.equals("www.google.com") || host.equals("google.com") || host.equals("maps.google.com") || host.equals("maps.app.goo.gl"))) return false;
-                if (!uri.getPath().startsWith("/maps") && !host.equals("maps.app.goo.gl")) return false;
+                if ((path == null || !path.startsWith("/maps")) && !host.equals("maps.app.goo.gl")) return false;
                 try {
                     startActivity(new Intent(Intent.ACTION_VIEW, uri));
                 } catch (Exception ignored) { }
@@ -171,18 +184,19 @@ public class MainActivity extends Activity {
                 Uri uri = Uri.parse(url);
                 String scheme = uri.getScheme();
                 String host = uri.getHost();
-                if ("https".equalsIgnoreCase(scheme)
-                    && "dominichuddleston4-sys.github.io".equalsIgnoreCase(host)
-                    && uri.getPath() != null
-                    && uri.getPath().startsWith("/CBR_URBEX")) return false;
-                if ("https".equalsIgnoreCase(scheme)
-                    && "deploy-preview-7--cbrurbex.netlify.app".equalsIgnoreCase(host)) return false;
+                String path = uri.getPath();
+                if (!"https".equalsIgnoreCase(scheme)) return true;
+                if ("dominichuddleston4-sys.github.io".equalsIgnoreCase(host)
+                    && path != null
+                    && (path.equals("/CBR_URBEX") || path.startsWith("/CBR_URBEX/"))) return false;
+                if ("deploy-preview-7--cbrurbex.netlify.app".equalsIgnoreCase(host)) return false;
                 try { startActivity(new Intent(Intent.ACTION_VIEW, uri)); }
                 catch (Exception ignored) { }
                 return true;
             }
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                if (!request.isForMainFrame()) return false;
                 return handleNavigation(request.getUrl().toString());
             }
             @Override
