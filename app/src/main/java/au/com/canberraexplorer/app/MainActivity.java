@@ -189,7 +189,6 @@ public class MainActivity extends Activity {
                 if ("dominichuddleston4-sys.github.io".equalsIgnoreCase(host)
                     && path != null
                     && (path.equals("/CBR_URBEX") || path.startsWith("/CBR_URBEX/"))) return false;
-                if ("deploy-preview-7--cbrurbex.netlify.app".equalsIgnoreCase(host)) return false;
                 try { startActivity(new Intent(Intent.ACTION_VIEW, uri)); }
                 catch (Exception ignored) { }
                 return true;
