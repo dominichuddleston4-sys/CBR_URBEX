@@ -6,10 +6,18 @@
 - Increased navigation and button touch targets for easier use on phones.
 - Set form controls to a mobile-friendly text size to reduce accidental browser zoom.
 - Added reduced-motion support for users who prefer less animation.
-- Bumped the PWA service-worker cache to v47 so installed web-app copies can fetch the refreshed shell.
+- Bumped the PWA service-worker cache to v48 so installed web-app copies can fetch the refreshed shell.
 - Retained existing maps, research leads, Drains safety notices and navigation behaviour.
 - Version metadata: versionCode 439, versionName 3.6.
 - Physical Android and iPhone testing is still required after deployment.
+
+## Maintenance verification — 13 December 2026
+
+- Audited all 169 location records: names, area descriptions, status and notes are present; no duplicate names were found.
+- Checked stored map coordinates: coordinate pairs are complete, numeric and within the Canberra/ACT validation bounds.
+- Confirmed the PWA service-worker cache is v48 and corrected the v3.6 release note above.
+- The embedded JavaScript validation, signed Android release build, debug APK build and GitHub Pages deployment all passed on the current main commit.
+- This is a repository/data consistency check, not a substitute for hands-on testing on Android and iPhone devices.
 
 ## Next release: v3.1.5 — 9 December 2026
 
