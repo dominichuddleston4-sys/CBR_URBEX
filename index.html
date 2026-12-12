@@ -454,9 +454,40 @@ button,a,input,textarea,select{touch-action:manipulation}
  html:focus-within{scroll-behavior:auto}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
-</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'"><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#101510"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Canberra Explorer"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon.svg" type="image/svg+xml"></head>
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'"><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#101510"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Canberra Explorer"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style id="ce-web-auth-styles">
+body:not(.ce-authenticated)>header,body:not(.ce-authenticated)>main,body:not(.ce-authenticated)>footer,body:not(.ce-authenticated)>#appBottomNav{display:none!important}
+#ceAuthGate{position:fixed;inset:0;z-index:20000;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 0%,#1b3b30 0,transparent 55%),#09110f}
+body.ce-authenticated #ceAuthGate{display:none}
+.ce-auth-card{width:min(100%,420px);padding:25px;border:1px solid #355044;border-radius:20px;background:linear-gradient(150deg,#17251f,#101a15);box-shadow:0 18px 55px #0008;text-align:center}
+.ce-auth-card h1{margin:0 0 8px;color:#a6f36b;font-size:26px}
+.ce-auth-card p{color:#b9c9bf;font-size:13px;line-height:1.55}
+.ce-auth-card button{width:100%;margin-top:14px;min-height:48px}
+#ceAuthError{display:none;margin-top:13px;padding:10px;border:1px solid #874747;border-radius:10px;background:#351719;color:#ffe5e5;font-size:12px;line-height:1.45}
+#ceAuthLoading{font-size:12px;color:#a6f36b;margin-top:12px}
+#ceWebAccount{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:9px 11px;border:1px solid #355044;border-radius:12px;background:#101c17;font-size:12px}
+#ceWebAccount span{color:#c9d8ce;overflow-wrap:anywhere}
+#ceWebAccount button{min-height:34px;padding:6px 10px;font-size:11px}
+</style>
+</head>
 <body>
-<header><div class="brand">CANBERRA EXPLORER</div><h1>Canberra Explorer</h1><p>Abandoned places, local history &amp; field notes</p><div id="connectionStatus" class="connection-status" role="status" aria-live="polite"><span class="connection-dot"></span><span>Checking connection…</span></div></header>
+
+<div id="ceAuthGate" role="dialog" aria-modal="true" aria-labelledby="ceAuthTitle">
+  <div class="ce-auth-card">
+    <div class="brand" style="justify-content:center;margin-bottom:12px">CANBERRA EXPLORER</div>
+    <h1 id="ceAuthTitle">Sign in to continue</h1>
+    <p>Sign in with the same Google account you use in the Canberra Explorer app. Login is required on iPhone, Android and desktop browsers.</p>
+    <button id="ceGoogleLogin" type="button">Continue with Google</button>
+    <div id="ceAuthLoading" role="status">Checking your sign-in…</div>
+    <div id="ceAuthError" role="alert"></div>
+  </div>
+</div>
+<header><div class="brand">CANBERRA EXPLORER</div><h1>Canberra Explorer</h1><p>Abandoned places, local history &amp; field notes</p><div id="connectionStatus" class="connection-status" role="status" aria-live="polite"><span class="connection-dot"></span><span>Checking connection…</span></div>
+<div id="ceWebAccount" hidden>
+  <span id="ceWebAccountLabel">Signed in</span>
+  <button class="secondary" id="ceWebLogout" type="button">Sign out</button>
+</div>
+</header>
 <main>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px"><button id="installApp" class="secondary" type="button">⬇ Install / Add to Home Screen</button><button id="settingsToggle" class="secondary" onclick="toggleSettings()">⚙ Settings</button><button class="secondary" onclick="openOfflineMap()">⬇ Offline map</button><span style="font-size:12px;color:var(--muted);align-self:center">Android: menu ⋮ → Install app. iPhone/iPad: Safari Share ↑ → Add to Home Screen.</span></div>
 <section id="ceDashboard" class="ce-dashboard" aria-label="Explorer dashboard">
@@ -1211,5 +1242,65 @@ try{ceUpdateWatchSummary();}catch(e){}
 <button data-dest="places" onclick="appNavigate('places',this)"><span class="navIcon">▦</span><span>Gallery / Places</span></button>
 <button data-dest="profile" onclick="appNavigate('profile',this)"><span class="navIcon">◉</span><span>Profile / Settings</span></button>
 </div>
-</nav></body></html>
+</nav>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script>
+(function(){
+  const gate=document.getElementById("ceAuthGate");
+  const login=document.getElementById("ceGoogleLogin");
+  const loading=document.getElementById("ceAuthLoading");
+  const error=document.getElementById("ceAuthError");
+  const account=document.getElementById("ceWebAccount");
+  const accountLabel=document.getElementById("ceWebAccountLabel");
+  const logout=document.getElementById("ceWebLogout");
+  function showError(message){error.textContent=message;error.style.display="block";loading.style.display="none";}
+  function setBusy(busy){login.disabled=busy;login.textContent=busy?"Opening Google sign-in…":"Continue with Google";loading.style.display=busy?"block":"none";}
+  try{
+    if(!window.firebase)throw new Error("The sign-in service could not load. Check your internet connection and reload.");
+    const app=firebase.apps.length?firebase.app():firebase.initializeApp({
+      apiKey:"AIzaSyCyRTAf3cTCni7Q7umZIta71nDighD_e4c",
+      authDomain:"canberra-explorer.firebaseapp.com",
+      projectId:"canberra-explorer",
+      storageBucket:"canberra-explorer.firebasestorage.app",
+      messagingSenderId:"282611690988"
+    });
+    const auth=app.auth();
+    const provider=new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({prompt:"select_account"});
+    auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(e){showError("Could not keep your sign-in on this device: "+e.message);});
+    login.addEventListener("click",function(){
+      error.style.display="none";setBusy(true);
+      auth.signInWithRedirect(provider).catch(function(e){setBusy(false);showError(e.message||"Google sign-in could not start. Please try again.");});
+    });
+    logout.addEventListener("click",function(){
+      logout.disabled=true;
+      auth.signOut().catch(function(e){showError("Sign out failed: "+e.message);logout.disabled=false;});
+    });
+    auth.getRedirectResult().catch(function(e){
+      setBusy(false);
+      const msg=(e.code==="auth/unauthorized-domain")
+        ?"This website address is not yet authorised in Firebase Authentication. The site owner must add its domain under Authentication → Settings → Authorised domains."
+        :(e.message||"Google sign-in did not complete. Please try again.");
+      showError(msg);
+    });
+    auth.onAuthStateChanged(function(user){
+      if(user){
+        document.body.classList.add("ce-authenticated");
+        account.hidden=false;
+        accountLabel.textContent="Signed in as "+(user.displayName||user.email||"Google account");
+        gate.setAttribute("aria-hidden","true");
+        error.style.display="none";
+        loading.style.display="none";
+      }else{
+        document.body.classList.remove("ce-authenticated");
+        account.hidden=true;
+        gate.setAttribute("aria-hidden","false");
+        setBusy(false);
+      }
+    },function(e){setBusy(false);showError(e.message||"Could not check your sign-in.");});
+  }catch(e){setBusy(false);showError(e.message||"Sign-in could not be initialised.");}
+})();
+</script>
+</body></html>
 <!-- Canberra Explorer 2.2 release build trigger -->
