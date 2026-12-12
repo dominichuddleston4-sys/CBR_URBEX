@@ -30,7 +30,7 @@ service cloud.firestore {
           && (!("displayName" in request.resource.data.diff(resource.data).affectedKeys())
               || (request.resource.data.displayName is string
                   && request.resource.data.displayName.size() <= 80))
-          && (!( "forceSignOut" in request.resource.data.diff(resource.data).affectedKeys())
+          && (!("forceSignOut" in request.resource.data.diff(resource.data).affectedKeys())
               || (resource.data.forceSignOut == true && request.resource.data.forceSignOut == false))
         ) || (
           appAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["blocked", "forceSignOut"])
@@ -56,91 +56,7 @@ service cloud.firestore {
           && request.resource.data.imageBase64 is string
           && request.resource.data.imageBase64.size() > 0
           && request.resource.data.imageBase64.size() <= 680000
-          && request.resource.data.imageBase64.matches('^[A-Za-z0-9+/]+={0,2}          && request.resource.data.sizeBytes is int
-          && request.resource.data.sizeBytes > 0
-          && request.resource.data.sizeBytes <= 500000
-          && request.resource.data.status == "pending"
-          && request.resource.data.createdAt == request.time
-          && request.resource.data.caption is string
-          && request.resource.data.caption.size() <= 300;
-        allow update: if (appAdmin() || moderator())
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "reviewedAt", "reviewedBy"])
-          && request.resource.data.status in ["approved", "removed"]
-          && request.resource.data.reviewedAt == request.time;
-        allow delete: if appAdmin() || moderator()
-          || (signedIn() && resource.data.uploaderUid == request.auth.uid && resource.data.status == "pending");
-      }
-      match /photoReports/{reportId} {
-        allow create: if signedIn()
-          && request.resource.data.keys().hasOnly(["photoId", "reporterUid", "reason", "createdAt", "status"])
-          && request.resource.data.reporterUid == request.auth.uid
-          && request.resource.data.photoId is string
-          && request.resource.data.reason is string
-          && request.resource.data.reason.size() <= 500
-          && request.resource.data.createdAt == request.time
-          && request.resource.data.status == "open";
-        allow read, update, delete: if appAdmin() || moderator();
-      }
-    }
-  }
-})
-          && request.resource.data.contentType == "image/jpeg"
-          && request.resource.data.sizeBytes is int
-          && request.resource.data.sizeBytes > 0
-          && request.resource.data.sizeBytes <= 500000
-          && request.resource.data.status == "pending"
-          && request.resource.data.createdAt == request.time
-          && request.resource.data.caption is string
-          && request.resource.data.caption.size() <= 300;
-        allow update: if (appAdmin() || moderator())
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "reviewedAt", "reviewedBy"])
-          && request.resource.data.status in ["approved", "removed"]
-          && request.resource.data.reviewedAt == request.time;
-        allow delete: if appAdmin() || moderator()
-          || (signedIn() && resource.data.uploaderUid == request.auth.uid && resource.data.status == "pending");
-      }
-      match /photoReports/{reportId} {
-        allow create: if signedIn()
-          && request.resource.data.keys().hasOnly(["photoId", "reporterUid", "reason", "createdAt", "status"])
-          && request.resource.data.reporterUid == request.auth.uid
-          && request.resource.data.photoId is string
-          && request.resource.data.reason is string
-          && request.resource.data.reason.size() <= 500
-          && request.resource.data.createdAt == request.time
-          && request.resource.data.status == "open";
-        allow read, update, delete: if appAdmin() || moderator();
-      }
-    }
-  }
-})
-          && request.resource.data.sizeBytes is int
-          && request.resource.data.sizeBytes > 0
-          && request.resource.data.sizeBytes <= 500000
-          && request.resource.data.status == "pending"
-          && request.resource.data.createdAt == request.time
-          && request.resource.data.caption is string
-          && request.resource.data.caption.size() <= 300;
-        allow update: if (appAdmin() || moderator())
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "reviewedAt", "reviewedBy"])
-          && request.resource.data.status in ["approved", "removed"]
-          && request.resource.data.reviewedAt == request.time;
-        allow delete: if appAdmin() || moderator()
-          || (signedIn() && resource.data.uploaderUid == request.auth.uid && resource.data.status == "pending");
-      }
-      match /photoReports/{reportId} {
-        allow create: if signedIn()
-          && request.resource.data.keys().hasOnly(["photoId", "reporterUid", "reason", "createdAt", "status"])
-          && request.resource.data.reporterUid == request.auth.uid
-          && request.resource.data.photoId is string
-          && request.resource.data.reason is string
-          && request.resource.data.reason.size() <= 500
-          && request.resource.data.createdAt == request.time
-          && request.resource.data.status == "open";
-        allow read, update, delete: if appAdmin() || moderator();
-      }
-    }
-  }
-})
+          && request.resource.data.imageBase64.matches('^[A-Za-z0-9+/]+={0,2}$')
           && request.resource.data.contentType == "image/jpeg"
           && request.resource.data.sizeBytes is int
           && request.resource.data.sizeBytes > 0
