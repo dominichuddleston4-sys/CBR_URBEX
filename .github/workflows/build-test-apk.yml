@@ -13,6 +13,7 @@ on:
       - 'manifest.json'
       - 'sw.js'
       - 'firestore.rules'
+      - 'storage.rules'
       - 'places.json'
       - 'icon.svg'
       - 'version.json'
@@ -75,16 +76,22 @@ jobs:
           echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
           echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
 
-      - name: Set up Java
+      - name: Set up Java for Firebase emulator
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '25'
 
       - name: Validate Firebase Firestore rules with the emulator
         run: |
           npm install --global firebase-tools
           firebase emulators:exec --only firestore --project demo-canberra-explorer "echo 'Firestore rules compiled successfully'"
+
+      - name: Set up Java for Android build
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
