@@ -17,6 +17,9 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(["uid", "email", "displayName", "lastSeen", "blocked", "forceSignOut"])
         && request.resource.data.uid == uid
         && request.resource.data.email == request.auth.token.email
+        && (!("displayName" in request.resource.data)
+            || (request.resource.data.displayName is string
+                && request.resource.data.displayName.size() <= 80))
         && request.resource.data.blocked == false
         && request.resource.data.forceSignOut == false
         && request.resource.data.lastSeen == request.time;
@@ -24,7 +27,10 @@ service cloud.firestore {
           signedIn() && request.auth.uid == uid
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["lastSeen", "displayName", "forceSignOut"])
           && request.resource.data.lastSeen == request.time
-          && (!( "forceSignOut" in request.resource.data.diff(resource.data).affectedKeys())
+          && (!("displayName" in request.resource.data.diff(resource.data).affectedKeys())
+              || (request.resource.data.displayName is string
+                  && request.resource.data.displayName.size() <= 80))
+          && (!("forceSignOut" in request.resource.data.diff(resource.data).affectedKeys())
               || (resource.data.forceSignOut == true && request.resource.data.forceSignOut == false))
         ) || (
           appAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["blocked", "forceSignOut"])
@@ -48,7 +54,9 @@ service cloud.firestore {
           && request.resource.data.uploaderName is string
           && request.resource.data.uploaderName.size() <= 80
           && request.resource.data.imageBase64 is string
+          && request.resource.data.imageBase64.size() > 0
           && request.resource.data.imageBase64.size() <= 680000
+          && request.resource.data.imageBase64.matches('^[A-Za-z0-9+/]+={0,2}$')
           && request.resource.data.contentType == "image/jpeg"
           && request.resource.data.sizeBytes is int
           && request.resource.data.sizeBytes > 0

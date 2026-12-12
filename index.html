@@ -1,8 +1,8 @@
-<!-- Canberra Explorer 3.6 release build trigger: version code 439 -->
+<!-- Canberra Explorer 3.7 security release: version code 440 -->
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; frame-src 'self' https://canberra-explorer.firebaseapp.com https://accounts.google.com https://*.google.com; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101510"><title>Canberra Explorer</title>
 <style>
 :root{color-scheme:dark;--bg:#0b100d;--panel:#151d18;--line:#29372e;--green:#9cff57;--muted:#a7b5aa;--white:#f4f8f3}
@@ -454,7 +454,7 @@ button,a,input,textarea,select{touch-action:manipulation}
  html:focus-within{scroll-behavior:auto}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
-</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'"><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#101510"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Canberra Explorer"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon.svg" type="image/svg+xml"></head>
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'"><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#101510"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Canberra Explorer"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon.svg" type="image/svg+xml"></head>
 <body>
 <header><div class="brand">CANBERRA EXPLORER</div><h1>Canberra Explorer</h1><p>Abandoned places, local history &amp; field notes</p><div id="connectionStatus" class="connection-status" role="status" aria-live="polite"><span class="connection-dot"></span><span>Checking connection…</span></div></header>
 <main>
@@ -604,7 +604,7 @@ button,a,input,textarea,select{touch-action:manipulation}
 <div class="actions"><button onclick="saveConditionReport()">Save report</button><button class="secondary" onclick="shareConditionReport()">Share report</button></div>
 </div></section>
 <section id="ce22Modal" class="ce-modal" role="dialog" aria-modal="true" aria-labelledby="ce22Title"><div class="ce-modal-inner"><div class="ce22-modal-head"><div><div class="tag">EXPLORER TOOLS · LOCAL DATA</div><h2 id="ce22Title">Explorer tools</h2></div><button class="secondary" type="button" onclick="ceCloseTool()">Close</button></div><div id="ce22Body"></div></div></section><section id="galleryPanel" role="dialog" aria-modal="true" aria-label="Location photo gallery"><div class="gallery-inner"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 id="galleryTitle" style="margin:0;font-size:19px">Location photos</h2><button class="secondary" onclick="closeGallery()">Close</button></div><p class="gallery-note">Share photos of places you can lawfully access. Avoid faces, number plates, personal information and sensitive site details. Uploads are reviewed by the administrator before appearing to everyone.</p><label for="photoCaption" style="font-size:12px;color:var(--muted)">Photo caption (optional)</label><input id="photoCaption" maxlength="300" placeholder="Add a short caption"><input id="gallerySearch" placeholder="Search photos by caption or uploader…" oninput="filterGalleryPhotos()" aria-label="Search shared photos"><div class="actions"><button onclick="chooseLocationPhoto()">＋ Add photo</button><button class="secondary" onclick="refreshLocationGallery()">Refresh</button></div><p id="galleryStatus" class="gallery-note" aria-live="polite"></p><div id="galleryPhotos"></div></div></section><section id="photoLightbox" role="dialog" aria-modal="true" aria-label="Photo preview" onclick="closePhotoLightbox(event)" style="display:none;position:fixed;inset:0;z-index:10020;background:#000e;align-items:center;justify-content:center;padding:18px"><button class="secondary" onclick="closePhotoLightbox(event)" style="position:absolute;top:max(18px,env(safe-area-inset-top));right:18px">Close</button><img id="photoLightboxImage" alt="Expanded location photo" style="max-width:100%;max-height:88vh;object-fit:contain;border-radius:12px"></section><footer>CANBERRA EXPLORER · Offline-friendly app · Your saved items stay in this browser on this device</footer>
-<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" onerror="this.onerror=null;this.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" onerror="this.onerror=null;this.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'"></script>
 <script src="https://tiles.jasontally.com/vendor/protomaps-leaflet.js"></script>
 <script>
 const seed=[
@@ -1226,7 +1226,7 @@ function waitForLeaflet(){
  if(!window.__leafletWaits)window.__leafletWaits=0;
  if(window.__leafletWaits++<40){setTimeout(waitForLeaflet,250);return}
  const host=document.getElementById("map");
- host.innerHTML='<iframe title="OpenStreetMap Canberra fallback" src="https://www.openstreetmap.org/export/embed.html?bbox=148.95%2C-35.48%2C149.28%2C-35.16&layer=mapnik&marker=-35.28%2C149.13" style="width:100%;height:430px;border:0" loading="eager"></iframe>';
+ host.innerHTML='<div class="empty">The map tiles could not load. <a href="https://www.openstreetmap.org/#map=11/-35.28/149.13" target="_blank" rel="noopener noreferrer">Open Canberra in OpenStreetMap</a>.</div>';
  document.getElementById("updateStatus").textContent="Basic map fallback is showing. Location pins need the interactive map library; check your connection and reload.";
 }
 waitForLeaflet();
