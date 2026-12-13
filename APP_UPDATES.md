@@ -1,3 +1,14 @@
+## Maintenance & reliability update prepared: v4.1 — 14 December 2026
+
+- Bumps Android/PWA release metadata to versionName 4.1 and versionCode 444.
+- Advances the service-worker shell cache to v53 so installed web apps fetch the updated app shell.
+- Prevents overlapping GitHub Pages deployments from cancelling an in-progress deployment; the deployment job now has a 20-minute ceiling for clearer failure reporting.
+- Prevents newer pushes from cancelling an in-progress Android build/release workflow, reducing the chance of an APK publish being interrupted mid-run.
+- Adds CI validation that the release metadata, HTML release marker and service-worker cache version remain aligned.
+- Adds automatic Android APK update checks on app resume and automatically downloads a newer trusted GitHub release once detected; Android still asks the user to approve installation. Duplicate downloads are prevented, and the app remains usable if the update service is unavailable.
+- Preserves all existing locations, map pins, categories, filters, Drains data/safety boundaries, settings, Explorer tools and offline cache strategy.
+- Status: prepared on a review branch. Pull-request checks and deployment verification are required; no public release or APK has been published by this change.
+
 ## 4.0 expansion prepared: abandoned heritage stops + Drains tools — 14 December 2026
 
 - Promoted seven existing, source-documented public heritage ruin records into the Abandoned Places category: Bobeyan Homestead Ruins, Lone Pine Homestead Ruins, Tin Dish School, Palmerville, The Valley Ruin and both Crinigan's Hut entries. Added the newly documented Former Flints Homestead Site as a public trailhead-reference pin (not an exact ruin coordinate). Their notes retain public-track / park-only guidance; no coordinates were invented for remote or sensitive sites.

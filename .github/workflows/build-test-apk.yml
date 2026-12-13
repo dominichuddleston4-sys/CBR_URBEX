@@ -37,7 +37,7 @@ on:
 
 concurrency:
   group: canberra-explorer-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -81,6 +81,19 @@ jobs:
           test "$VERSION_NAME" != *preview*
           echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
           echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Verify release metadata and service-worker cache stay in sync
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const version = JSON.parse(fs.readFileSync('version.json', 'utf8'));
+          const sw = fs.readFileSync('sw.js', 'utf8');
+          const html = fs.readFileSync('index.html', 'utf8');
+          if (version.versionName !== '4.1' || version.versionCode !== 444) throw new Error('Unexpected 4.1 release metadata');
+          if (!sw.includes('canberra-explorer-v53')) throw new Error('Service-worker cache version is not v53');
+          if (!html.includes('4.1 maintenance release candidate: version code 444')) throw new Error('HTML release marker is out of sync');
+          console.log('Release metadata, HTML marker and service-worker cache are aligned.');
+          NODE
 
       - name: Set up Java for Firebase emulator
         uses: actions/setup-java@v4
