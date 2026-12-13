@@ -1371,5 +1371,13 @@
     "confirmedLocation": false,
     "lat": null,
     "lon": null
+  },
+  {
+    "name": "Former Tralee Speedway / Fraser Park Raceway",
+    "category": "Abandoned Places",
+    "status": "Historic speedway — closed in 1997; former raceway site is associated with later development and is not a confirmed accessible urbex location.",
+    "area": "Former Fraser Park Raceway / Tralee Speedway, Jerrabomberra NSW 2619, near the ACT–NSW border — no current public visitor access or street address confirmed; do not enter the redevelopment/private land.",
+    "notes": "Listed by Zuniz as Old Tralee Speedway. Historical sources identify the same venue as Tralee Speedway and later Fraser Park Raceway, opened in 1970 and closed in 1997. The former site is on the NSW side of the border and is associated with North Tralee development planning. Included as a confirmed historical location, not as a currently abandoned building or an invitation to visit. No map coordinates are supplied because the site has changed and access is not established. Sources: https://hdp-au-prod-app-qprc-yourvoice-files.s3.ap-southeast-2.amazonaws.com/3417/4927/2513/Final_North_Tralee_Local_Environmental_Study_Report_December_11_from_Willana.PDF ; https://en.wikipedia.org/wiki/Tralee_Speedway",
+    "confirmedLocation": true
   }
 ]
