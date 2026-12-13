@@ -652,10 +652,13 @@ public class MainActivity extends Activity {
                     if (latestCode <= installedCode || !trustedReleaseUrl) return;
                     runOnUiThread(() -> {
                         if (isFinishing() || isDestroyed()) return;
-                        Toast.makeText(this,
-                            "Canberra Explorer " + latestName + " found. Downloading update automatically.",
-                            Toast.LENGTH_LONG).show();
-                        downloadUpdate(apkUrl, latestName);
+                        new AlertDialog.Builder(this)
+                            .setTitle("Canberra Explorer update available")
+                            .setMessage("Version " + latestName + " is ready. Download the latest update now?")
+                            .setCancelable(true)
+                            .setPositiveButton("Download update", (dialog, which) -> downloadUpdate(apkUrl, latestName))
+                            .setNegativeButton("Not now", (dialog, which) -> dialog.dismiss())
+                            .show();
                     });
                 }
             } catch (Exception ignored) {

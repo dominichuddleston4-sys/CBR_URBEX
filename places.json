@@ -1341,5 +1341,25 @@
     "category": "Abandoned Places",
     "lat": -35.4587037,
     "lon": 148.9207
+  },
+  {
+    "name": "Rock Valley Homestead — 1895 Stabilised Ruin",
+    "area": "Tidbinbilla Nature Reserve, Paddys River ACT — public heritage viewing area; use reserve roads and signed visitor paths.",
+    "status": "Heritage-listed stabilised ruin — public viewing available daily through Tidbinbilla Nature Reserve",
+    "notes": "Historic pisé homestead built in 1895 for the Green family. The 2003 bushfire damaged the building; conservation works stabilised and restored it, and Canberra Tracks reports that the homestead and garden are available for public viewing daily. The pin is an approximate heritage-site reference derived from the published Australian Map Grid reference; follow current reserve signs and do not cross barriers or disturb heritage fabric. Check reserve alerts and opening hours before travelling. Sources: https://www.canberratracks.act.gov.au/rural-sites/rock-valley ; https://www.environment.act.gov.au/__data/assets/pdf_file/0003/717393/rock-valley-homestead-and-surrounds-background-information.pdf ; https://www.tidbinbilla.act.gov.au/visit",
+    "confirmedLocation": true,
+    "category": "Abandoned Places",
+    "lat": -35.4555828,
+    "lon": 148.9255496
+  },
+  {
+    "name": "Glenburn & Burbong Heritage Ruins Trail — Trailhead Pin",
+    "area": "Glenburn Precinct car park, Charcoal Kiln Road, Kowen Forest ACT — public marked heritage trailhead.",
+    "status": "Public signed heritage walking/cycling trails — 16 documented heritage sites, including several historic ruins",
+    "notes": "A group trail reference for the ACT Government's Glenburn and Burbong heritage precinct. The official heritage trail brochure documents 16 sites, including Colliers Homestead Ruins and Orchard, Curleys Homestead Site and Orchard, Coppins Homestead Ruins, Argyle Homestead Ruins, former school and farm-infrastructure remains. This pin marks the public trailhead/car park only; it does NOT mark individual ruin locations. Follow the signed 10 km Glenburn, 10 km Burbong or 12 km precinct loop routes, remain on marked public trails, respect locked gates and private property, and leave all heritage material undisturbed. Confirm current trail conditions with Parks ACT. Sources: https://www.environment.act.gov.au/__data/assets/pdf_file/0005/1077827/the-glenburn-precinct-heritage-trails.pdf ; https://www.parks.act.gov.au/find-a-nature-park/plantations/kowen-forest ; https://www.queanbeyanpalerang.com.au/glenburn-heritage-precinct-trail/ ; approximate public trailhead coordinate reference: https://www.trailhiking.com.au/hikes/glenburn-heritage-trail/",
+    "confirmedLocation": true,
+    "category": "Abandoned Places",
+    "lat": -35.3351269,
+    "lon": 149.3244767
   }
 ]

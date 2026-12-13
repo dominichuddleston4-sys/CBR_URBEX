@@ -1,3 +1,13 @@
+## Auto-update, performance and map expansion prepared: v4.2 — 14 December 2026
+
+- Advances Android/PWA release metadata to versionName 4.2 and versionCode 445; advances the service-worker shell cache to v54.
+- Enables the signed Android release workflow to run automatically when release-bearing changes reach main; installed Android apps already check version.json on resume, download newer signed-release APKs from the trusted GitHub Releases path, and leave final installation approval to Android.
+- Keeps the PWA service worker refreshing the app shell and places data when online, while retaining cached content for offline use.
+- Adds two source-documented abandoned/heritage map entries: Rock Valley Homestead stabilised ruin (public daily viewing) and the Glenburn/Burbong Heritage Ruins Trail (public trailhead pin representing the signed trail network, not individual ruin coordinates).
+- Improves WASH AWAY / Drains with a live search across public surface-asset names, suburbs and asset types; search filtering works with the existing surface-channel, green-pin, yellow-water and red-research layer controls, and live counts reflect active visible layers.
+- Retains all existing location entries and pin positions; no underground stormwater alignments, drain entrances, access points or private-site coordinates are added.
+- Status: prepared on a review branch. CI, signed APK build, public website deployment and real-device testing are required before publication.
+
 ## Maintenance & reliability update prepared: v4.1 — 14 December 2026
 
 - Bumps Android/PWA release metadata to versionName 4.1 and versionCode 444.
