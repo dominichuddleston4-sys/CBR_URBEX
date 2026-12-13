@@ -606,6 +606,25 @@ public class MainActivity extends Activity {
 
     private void checkForApkUpdate() {
         if (updateCheckRunning) return;
+
+        // Do not queue duplicate downloads while an update is already pending.
+        long pendingId = getPreferences(MODE_PRIVATE).getLong(PENDING_DOWNLOAD, -1);
+        if (pendingId >= 0) {
+            DownloadManager.Query pendingQuery = new DownloadManager.Query().setFilterById(pendingId);
+            boolean stillPending = false;
+            try (android.database.Cursor cursor = downloadManager.query(pendingQuery)) {
+                if (cursor != null && cursor.moveToFirst()) {
+                    int status = cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS));
+                    stillPending = status == DownloadManager.STATUS_PENDING
+                        || status == DownloadManager.STATUS_RUNNING
+                        || status == DownloadManager.STATUS_PAUSED
+                        || status == DownloadManager.STATUS_SUCCESSFUL;
+                }
+            } catch (Exception ignored) { }
+            if (stillPending) return;
+            getPreferences(MODE_PRIVATE).edit().remove(PENDING_DOWNLOAD).apply();
+        }
+
         updateCheckRunning = true;
         new Thread(() -> {
             HttpURLConnection connection = null;
@@ -615,33 +634,30 @@ public class MainActivity extends Activity {
                 connection.setReadTimeout(7000);
                 connection.setRequestProperty("Cache-Control", "no-cache");
                 if (connection.getResponseCode() != HttpURLConnection.HTTP_OK) return;
-                BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));
-                StringBuilder body = new StringBuilder();
-                String line;
-                while ((line = reader.readLine()) != null) body.append(line);
-                reader.close();
-                JSONObject info = new JSONObject(body.toString());
-                long latestCode = info.optLong("versionCode", 0);
-                String latestName = info.optString("versionName", "new version");
-                String apkUrl = info.optString("apkUrl", "");
-                PackageInfo installed = getPackageManager().getPackageInfo(getPackageName(), 0);
-                long installedCode = Build.VERSION.SDK_INT >= 28 ? installed.getLongVersionCode() : installed.versionCode;
-                runOnUiThread(() -> {
-                    if (latestCode <= installedCode) {
-                        if (updateDialog != null && updateDialog.isShowing()) updateDialog.dismiss();
-                        updateDialog = null;
-                        return;
-                    }
-                    if (!apkUrl.startsWith("https://") || isFinishing() || isDestroyed()) return;
-                    if (updateDialog != null && updateDialog.isShowing()) return;
-                    updateDialog = new AlertDialog.Builder(MainActivity.this)
-                        .setTitle("Canberra Explorer update")
-                        .setMessage("Version " + latestName + " is available. Download it now? The app will ask Android to install it when the download finishes.")
-                        .setPositiveButton("Update now", (dialog, which) -> downloadUpdate(apkUrl, latestName))
-                        .setNegativeButton("Later", null)
-                        .create();
-                    updateDialog.show();
-                });
+                try (BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()))) {
+                    StringBuilder body = new StringBuilder();
+                    String line;
+                    while ((line = reader.readLine()) != null) body.append(line);
+                    JSONObject info = new JSONObject(body.toString());
+                    long latestCode = info.optLong("versionCode", 0);
+                    String latestName = info.optString("versionName", "new version");
+                    String apkUrl = info.optString("apkUrl", "");
+                    PackageInfo installed = getPackageManager().getPackageInfo(getPackageName(), 0);
+                    long installedCode = Build.VERSION.SDK_INT >= 28 ? installed.getLongVersionCode() : installed.versionCode;
+                    Uri updateUri = Uri.parse(apkUrl);
+                    boolean trustedReleaseUrl = "https".equalsIgnoreCase(updateUri.getScheme())
+                        && "github.com".equalsIgnoreCase(updateUri.getHost())
+                        && updateUri.getPath() != null
+                        && updateUri.getPath().startsWith("/dominichuddleston4-sys/CBR_URBEX/releases/");
+                    if (latestCode <= installedCode || !trustedReleaseUrl) return;
+                    runOnUiThread(() -> {
+                        if (isFinishing() || isDestroyed()) return;
+                        Toast.makeText(this,
+                            "Canberra Explorer " + latestName + " found. Downloading update automatically.",
+                            Toast.LENGTH_LONG).show();
+                        downloadUpdate(apkUrl, latestName);
+                    });
+                }
             } catch (Exception ignored) {
                 // Keep the app usable if the update service is unavailable.
             } finally {
