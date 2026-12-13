@@ -5,6 +5,7 @@
 - Prevents overlapping GitHub Pages deployments from cancelling an in-progress deployment; the deployment job now has a 20-minute ceiling for clearer failure reporting.
 - Prevents newer pushes from cancelling an in-progress Android build/release workflow, reducing the chance of an APK publish being interrupted mid-run.
 - Adds CI validation that the release metadata, HTML release marker and service-worker cache version remain aligned.
+- Adds automatic Android APK update checks on app resume and automatically downloads a newer trusted GitHub release once detected; Android still asks the user to approve installation. Duplicate downloads are prevented, and the app remains usable if the update service is unavailable.
 - Preserves all existing locations, map pins, categories, filters, Drains data/safety boundaries, settings, Explorer tools and offline cache strategy.
 - Status: prepared on a review branch. Pull-request checks and deployment verification are required; no public release or APK has been published by this change.
 
