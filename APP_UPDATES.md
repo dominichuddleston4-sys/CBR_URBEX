@@ -1,3 +1,14 @@
+## Performance update prepared: v4.0 — 14 December 2026
+
+- Caches the combined place directory in memory and invalidates it only when new places are loaded or personal additions change, reducing repeated array allocations during search, filtering and map refreshes.
+- Avoids recalculating dashboard statistics on every search keystroke; list rendering uses cached saved-place and research-verification lookups for the current render.
+- Uses a dedicated Leaflet marker layer so map refreshes clear one layer rather than removing markers individually.
+- Debounces map zoom redraws and search input rendering to reduce repeated work while the user is interacting.
+- Enables off-screen location-card rendering containment to reduce work on long lists, especially on mobile devices.
+- Preserves existing map styles, pins, filters, settings, saved data, Explorer tools and offline shell behaviour.
+- Version metadata: versionCode 443, versionName 4.0; PWA service-worker cache v52.
+- Status: prepared for review; CI checks, deployment and Android/iPhone real-device performance tests are required before publication.
+
 ## WASH AWAY map update: v3.9 — 14 December 2026
 
 - Retains all existing named entries in the Drains directory.
