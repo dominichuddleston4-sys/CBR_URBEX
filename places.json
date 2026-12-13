@@ -1379,5 +1379,35 @@
     "area": "Former Fraser Park Raceway / Tralee Speedway, Jerrabomberra NSW 2619, near the ACT–NSW border — no current public visitor access or street address confirmed; do not enter the redevelopment/private land.",
     "notes": "Listed by Zuniz as Old Tralee Speedway. Historical sources identify the same venue as Tralee Speedway and later Fraser Park Raceway, opened in 1970 and closed in 1997. The former site is on the NSW side of the border and is associated with North Tralee development planning. Included as a confirmed historical location, not as a currently abandoned building or an invitation to visit. No map coordinates are supplied because the site has changed and access is not established. Sources: https://hdp-au-prod-app-qprc-yourvoice-files.s3.ap-southeast-2.amazonaws.com/3417/4927/2513/Final_North_Tralee_Local_Environmental_Study_Report_December_11_from_Willana.PDF ; https://en.wikipedia.org/wiki/Tralee_Speedway",
     "confirmedLocation": true
+  },
+  {
+    "name": "London Bridge Homestead — Historic Precinct",
+    "area": "London Bridge Road, Burra NSW 2620 — reached by the signed London Bridge Walk from London Bridge Woolshed car park; remain on marked public tracks.",
+    "status": "Confirmed historic homestead location within the public Googong Foreshores walking area; this listing does not imply permission to enter buildings.",
+    "notes": "Added from the official Parks ACT London Bridge Walk information and map. The published walk crosses Burra Creek near the historic homestead and continues to London Bridge Arch. Respect track closures and cultural heritage protections; do not enter buildings or fenced areas. Sources: https://www.parks.act.gov.au/find-a-nature-park/googong-foreshores/googong-foreshores-walking-tracks ; https://www.parks.act.gov.au/__data/assets/pdf_file/0009/392517/london-bridge-walk-map-2025.pdf",
+    "category": "Abandoned Places",
+    "confirmedLocation": true,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "London Bridge Woolshed Ruins",
+    "area": "London Bridge Woolshed car park, London Bridge Road, Burra NSW 2620 — at the start of the signed London Bridge Walk; use marked public tracks only.",
+    "status": "Confirmed historic woolshed ruins shown on the official London Bridge Walk map; not an invitation to enter or climb on the ruins.",
+    "notes": "The official Parks ACT London Bridge Walk map marks the London Bridge Woolshed Ruins near the walk's car park and also identifies the nearby homestead. Stay on the marked route, respect cultural heritage and do not disturb the site. Sources: https://www.parks.act.gov.au/find-a-nature-park/googong-foreshores/googong-foreshores-walking-tracks ; https://www.parks.act.gov.au/__data/assets/pdf_file/0009/392517/london-bridge-walk-map-2025.pdf",
+    "category": "Abandoned Places",
+    "confirmedLocation": true,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Inglewood Homestead Ruins — Throsby",
+    "area": "Throsby North Offset Area, Throsby ACT — ACT Government identifies the site within Block 734; no public visitor access or street address confirmed.",
+    "status": "Verified historic ruin location; public access and current site condition not established.",
+    "notes": "An ACT Government planning document states that Inglewood Homestead was built around 1893, occupied until 1925 and subsequently fell into ruin, with a stone chimney, brick and stone scatters and remnant orchard trees. The same document places it within Block 734 in the Throsby North Offset Area and notes that it is not on the ACT Heritage Register. Added as an unverified access lead only: no map pin or entry route is supplied. Do not enter offset, private or fenced land; obtain land-manager permission before visiting. Source: https://www.planning.act.gov.au/__data/assets/pdf_file/0008/2331899/Mulligans_Offset_Management.pdf",
+    "category": "Abandoned Places",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
   }
 ]
