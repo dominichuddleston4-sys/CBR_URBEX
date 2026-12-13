@@ -532,6 +532,11 @@ body[data-app-style="eldenring"] #mapShell{border-color:#5b6045;box-shadow:0 0 1
 body[data-app-style="eldenring"] #ceDrainMap .leaflet-tile-pane{filter:sepia(.2) saturate(.72) hue-rotate(18deg) brightness(.72) contrast(1.2)}
 body[data-app-style="eldenring"] #ceDrainMap .leaflet-popup-content-wrapper,body[data-app-style="eldenring"] #ceDrainMap .leaflet-popup-tip{background:#252a25;color:#e8e6d6;border:1px solid #5b6045}
 #ceDrainMapWrap{background:var(--panel)!important;color:var(--white)!important;border-color:var(--line)!important}#ceDrainMapWrap .ce-drain-map-note{color:var(--muted)!important}#ceDrainMap{background:var(--bg)!important}#ceDrainMap .leaflet-tile-pane{transition:filter .18s ease}
+
+body[data-app-style="botw"] #map .leaflet-tile-pane{filter:sepia(.12) saturate(.9) hue-rotate(8deg) brightness(1.04)}
+body[data-app-style="totk"] #map .leaflet-tile-pane{filter:saturate(.85) hue-rotate(8deg) brightness(1.04) contrast(1.02)}
+body[data-app-style="rdr2"] #map .leaflet-tile-pane{filter:sepia(.42) saturate(1.15) contrast(1.12) brightness(.82)}
+body[data-app-style="eldenring"] #map .leaflet-tile-pane{filter:sepia(.2) saturate(.72) hue-rotate(18deg) brightness(.72) contrast(1.2)}
 </style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'"><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#101510"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Canberra Explorer"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon.svg" type="image/svg+xml"></head>
 <body>
 <header><div class="brand">CANBERRA EXPLORER</div><h1>Canberra Explorer</h1><p>Abandoned places, local history &amp; field notes</p><div id="connectionStatus" class="connection-status" role="status" aria-live="polite"><span class="connection-dot"></span><span>Checking connection…</span></div></header>
@@ -1159,8 +1164,8 @@ function saveSettings(){
  appSettings.startAtCanberra=document.getElementById("startAtCanberra").checked;
  appSettings.theme=document.getElementById("appTheme").value;
  appSettings.appStyle=document.getElementById("appStyle").value;
- if(["cyberpunk","gta5","genshin"].includes(appSettings.appStyle))appSettings.mapStyle="voyager";
- else if(["cyberpunk","gta5","genshin"].includes(previousAppStyle)&&appSettings.mapStyle==="voyager")appSettings.mapStyle="street";
+ if(["cyberpunk","gta5","genshin","botw","totk","rdr2","eldenring"].includes(appSettings.appStyle))appSettings.mapStyle="voyager";
+ else if(["cyberpunk","gta5","genshin","botw","totk","rdr2","eldenring"].includes(previousAppStyle)&&appSettings.mapStyle==="voyager")appSettings.mapStyle="street";
  document.getElementById("mapStyle").value=appSettings.mapStyle;
  appSettings.textSize=document.getElementById("textSize").value;
  appSettings.reduceMotion=document.getElementById("reduceMotion").checked;
