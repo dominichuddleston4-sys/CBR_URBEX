@@ -1,3 +1,14 @@
+## WASH AWAY release prepared: v3.8 — 14 December 2026
+
+- Expanded the Drains map from a limited north-Canberra suburb query to the territory-wide ACT Government Open Drain Assets layer.
+- Added paged loading for the public open-drain, floodway and spillway dataset, with representative green map pins and green surface-channel lines.
+- Expanded the public surface-water overlay to ACT Government wetlands, urban ponds and bioretention areas; verified surface features use yellow pins.
+- Reserved red pins for unverified submissions. Existing broad district references remain contextual only.
+- Excluded stormwater pipes, culverts, manholes, sumps, headwalls and underground access information from the public map.
+- Added source and coverage caveats: ACT Government data may omit privately managed, other-directorate and Federal Government assets; map tiles and live data require internet access.
+- Version metadata: versionCode 441, versionName 3.8; PWA service-worker cache v50.
+- Status: prepared on branch wash-away-3-8; automated builds and real-device testing are required before publication.
+
 # Canberra Explorer — App Update Log
 
 ## Security release prepared: v3.7 — 13 December 2026
