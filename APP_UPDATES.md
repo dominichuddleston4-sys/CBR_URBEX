@@ -1,3 +1,13 @@
+## WASH AWAY map update: v3.9 — 14 December 2026
+
+- Retains all existing named entries in the Drains directory.
+- Adds red district-level reference pins that group named entries by broad Canberra area, so names can be seen on the map without inventing exact locations.
+- Red pins are explicitly labelled unverified area references, not individual drain positions.
+- Existing green ACT Government surface open-drain assets and yellow verified public surface-water assets remain unchanged.
+- Does not publish underground KML linework, drain entrances, access points or guessed coordinates.
+- Version metadata: versionCode 442, versionName 3.9; PWA service-worker cache v51.
+- Status: prepared for review; automated builds, deployment and real-device checks are required before publication.
+
 ## WASH AWAY release prepared: v3.8 — 14 December 2026
 
 - Expanded the Drains map from a limited north-Canberra suburb query to the territory-wide ACT Government Open Drain Assets layer.
