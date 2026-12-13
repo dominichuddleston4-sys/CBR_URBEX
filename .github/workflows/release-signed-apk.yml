@@ -2,6 +2,17 @@ name: Release signed Canberra Explorer APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'version.json'
+      - 'app/**'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - 'gradle.properties'
+      - 'index.html'
+      - 'sw.js'
+      - 'places.json'
 
 permissions:
   contents: write
