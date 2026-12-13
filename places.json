@@ -1331,5 +1331,15 @@
     "area": "Kowen / Glenburn Precinct, ACT — general precinct only; exact location and approach withheld because public access is not confirmed.",
     "status": "Documented historic homestead ruin — 19th-century stone dwelling remains in a rural/forest heritage landscape",
     "notes": "Historical and heritage material documents the roofless stone remains of William Collier's homestead, associated with the Collier family in the 1880s. The ACT Heritage Register includes the wider Glenburn Precinct, and National Parks Association ACT research identifies Collier's Homestead ruins within the Kowen forest heritage landscape. Current structural condition and public access were not independently confirmed. Treat as a restricted rural heritage site, not a visitor destination; do not leave public roads/tracks, cross fences or approach without land-manager permission. Potential hazards include unstable masonry, uneven ground, remote conditions and unreliable mobile reception. No coordinates or approach directions published. Checked 10 Dec 2026. Sources: https://www.npaact.org.au/images/publication/glenburnweb.pdf ; https://www.act.gov.au/environment/heritage/act-heritage-register"
+  },
+  {
+    "name": "Former Flints Homestead Site — Church Rock Heritage Loop",
+    "area": "Tidbinbilla Nature Reserve — Flints picnic area / Church Rock Heritage Loop; public marked trail only.",
+    "status": "Former pastoral homestead site — public heritage walk; standing building remains not confirmed",
+    "notes": "A historic homestead site included on the ACT Government's signed 2.5 km Church Rock Heritage Loop. The public track starts at Flints picnic area and passes through the former homestead site. The map pin is a TRAILHEAD REFERENCE only, not the exact homestead remains. Follow the marked walking track, do not enter closed areas or disturb heritage material. Grade 3 walk with short steep sections, rough surfaces and steps; check reserve alerts and conditions before visiting. Sources: https://www.tidbinbilla.act.gov.au/do/walking-trails ; https://www.act.gov.au/our-canberra/latest-news/2025/june/10-lesser-known-walks-to-try-in-the-act ; trailhead coordinate reference: https://www.trailhiking.com.au/hikes/church-rock-heritage-loop/",
+    "confirmedLocation": true,
+    "category": "Abandoned Places",
+    "lat": -35.4587037,
+    "lon": 148.9207
   }
 ]
