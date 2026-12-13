@@ -1409,5 +1409,65 @@
     "confirmedLocation": false,
     "lat": null,
     "lon": null
+  },
+  {
+    "name": "Old Burra Schoolhouse",
+    "area": "1196 Burra Road, Burra NSW 2620 — heritage-listed property; public access not confirmed.",
+    "status": "Confirmed heritage location; current condition, occupancy and public access not verified. Not confirmed abandoned.",
+    "notes": "Listed as a local environmental heritage item in the Queanbeyan-Palerang LEP 2022 (Item I241). Address is the published heritage address. Treat as a heritage research lead only; do not enter private property or assume public access. Source: https://www.qprc.nsw.gov.au/files/assets/public/v/1/building-and-development/planning-docs/queanbeyan-palerang-regional-lep-2022.pdf",
+    "category": "Abandoned Places",
+    "confirmedLocation": true,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Bywong Gold Mining Town Heritage Precinct",
+    "area": "35 Bywong Town Road, Bywong NSW 2621 — heritage-listed precinct; land access and visitor permission not confirmed.",
+    "status": "Confirmed heritage precinct location; includes historic mining-era buildings and mining relics. Current abandonment/access status not verified.",
+    "notes": "Listed as Bywong Gold Mining Town in the Queanbeyan-Palerang LEP 2022 (Item I243), including historic corrugated iron, timber and pisé buildings, battery stampers, a poppet head, stone-lined well and horse whim. This is a multi-lot heritage precinct, not a single abandoned building. Do not enter private land without permission. Source: https://www.qprc.nsw.gov.au/files/assets/public/v/1/building-and-development/planning-docs/queanbeyan-palerang-regional-lep-2022.pdf",
+    "category": "Abandoned Places",
+    "confirmedLocation": true,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Johnstons Battery — Bywong",
+    "area": "21 Schofield Road, Bywong NSW 2621 — heritage-listed mining site; public access not confirmed.",
+    "status": "Confirmed heritage location; historic battery site. Current condition and public access not verified.",
+    "notes": "Listed as Johnstons Battery in the Queanbeyan-Palerang LEP 2022 (Item I244). Address is the published heritage address; do not assume the site is publicly accessible or enter private land. Source: https://www.qprc.nsw.gov.au/files/assets/public/v/1/building-and-development/planning-docs/queanbeyan-palerang-regional-lep-2022.pdf",
+    "category": "Abandoned Places",
+    "confirmedLocation": true,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Captains Flat Former Hospital",
+    "area": "1 Blatchford Street, Captains Flat NSW 2623 — heritage-listed former hospital site; current use and public access not confirmed.",
+    "status": "Confirmed heritage building location; not confirmed abandoned or open to visitors.",
+    "notes": "Listed as Captains Flat Hospital in the Queanbeyan-Palerang LEP 2022 (Item I245). NSW Government's Captains Flat History Trail includes the old hospital among the town's historic buildings. Do not enter unless the owner or manager expressly permits access. Sources: https://www.qprc.nsw.gov.au/files/assets/public/v/1/building-and-development/planning-docs/queanbeyan-palerang-regional-lep-2022.pdf ; https://www.nsw.gov.au/visiting-and-exploring-nsw/locations-and-attractions/captains-flat-history-trail",
+    "category": "Abandoned Places",
+    "confirmedLocation": true,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Captains Flat Former Railway Station",
+    "area": "1 Captains Flat Road, Captains Flat NSW 2623 — railway heritage land; public access not confirmed.",
+    "status": "Confirmed former railway station location; current condition, ownership and public access not verified.",
+    "notes": "Listed as Former railway station in the Queanbeyan-Palerang LEP 2022 (Item I246). This is a heritage location on railway land; do not enter rail property or any fenced/restricted area. Source: https://www.qprc.nsw.gov.au/files/assets/public/v/1/building-and-development/planning-docs/queanbeyan-palerang-regional-lep-2022.pdf",
+    "category": "Abandoned Places",
+    "confirmedLocation": true,
+    "lat": null,
+    "lon": null
+  },
+  {
+    "name": "Captains Flat Former Station Master's Residence",
+    "area": "2 Copper Creek Road, Captains Flat NSW 2623 — heritage-listed residence; current occupancy and public access not confirmed.",
+    "status": "Confirmed heritage building location; current use and abandonment status not verified.",
+    "notes": "Listed as Former Station Masters residence in the Queanbeyan-Palerang LEP 2022 (Item I248). The published address identifies the heritage property, not a public visitor entrance. Do not enter private property. Source: https://www.qprc.nsw.gov.au/files/assets/public/v/1/building-and-development/planning-docs/queanbeyan-palerang-regional-lep-2022.pdf",
+    "category": "Abandoned Places",
+    "confirmedLocation": true,
+    "lat": null,
+    "lon": null
   }
 ]
