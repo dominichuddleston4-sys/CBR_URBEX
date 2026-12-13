@@ -454,6 +454,29 @@ button,a,input,textarea,select{touch-action:manipulation}
  html:focus-within{scroll-behavior:auto}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Keep the dedicated Drains map in sync with the selected whole-app style. */
+#ceDrainMapWrap{background:var(--panel)!important;color:var(--white)!important;border-color:var(--line)!important}
+#ceDrainMapWrap .ce-drain-map-note{color:var(--muted)!important}
+#ceDrainMap{background:var(--bg)!important}
+#ceDrainMap .leaflet-tile-pane{transition:filter .18s ease}
+body[data-app-style="forest"] #ceDrainMap .leaflet-tile-pane{filter:saturate(1.18) contrast(1.04)}
+body[data-app-style="ocean"] #ceDrainMap .leaflet-tile-pane{filter:sepia(.12) saturate(1.7) hue-rotate(155deg) brightness(.88)}
+body[data-app-style="sunset"] #ceDrainMap .leaflet-tile-pane{filter:sepia(.32) saturate(1.55) hue-rotate(338deg) contrast(1.06)}
+body[data-app-style="slate"] #ceDrainMap .leaflet-tile-pane{filter:brightness(.82) saturate(1.35) hue-rotate(225deg) contrast(1.12)}
+body[data-app-style="cyberpunk"] #ceDrainMap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.68) saturate(1.9) contrast(1.22)}
+body[data-app-style="gta5"] #ceDrainMap .leaflet-tile-pane{filter:saturate(1.22) contrast(1.12) brightness(.94)}
+body[data-app-style="genshin"] #ceDrainMap .leaflet-tile-pane{filter:sepia(.28) saturate(.82) hue-rotate(5deg) brightness(1.08) contrast(.96)}
+body[data-app-style="arctic"] #ceDrainMap .leaflet-tile-pane{filter:saturate(.82) hue-rotate(8deg) brightness(1.04)}
+body[data-app-style="crimson"] #ceDrainMap .leaflet-tile-pane{filter:sepia(.12) saturate(1.5) hue-rotate(320deg) brightness(.83)}
+body[data-app-style="retro"] #ceDrainMap .leaflet-tile-pane{filter:sepia(.12) saturate(1.6) hue-rotate(235deg) brightness(.82)}
+body[data-app-style="cyberpunk"] #ceDrainMap .leaflet-popup-content-wrapper,body[data-app-style="cyberpunk"] #ceDrainMap .leaflet-popup-tip{background:#101721;color:#f7f4ff;border:1px solid #00b9c8}
+body[data-app-style="gta5"] #ceDrainMap .leaflet-popup-content-wrapper,body[data-app-style="gta5"] #ceDrainMap .leaflet-popup-tip{background:#29231b;color:#fff4df;border:1px solid #80613a}
+body[data-app-style="genshin"] #ceDrainMap .leaflet-popup-content-wrapper,body[data-app-style="genshin"] #ceDrainMap .leaflet-popup-tip{background:#f7f0dc;color:#393d37;border:1px solid #b9a77e}
+body[data-app-style="arctic"] #ceDrainMap .leaflet-popup-content-wrapper,body[data-app-style="arctic"] #ceDrainMap .leaflet-popup-tip{background:#f8fcff;color:#203847;border:1px solid #b9d5e2}
+body[data-app-style="crimson"] #ceDrainMap .leaflet-popup-content-wrapper,body[data-app-style="crimson"] #ceDrainMap .leaflet-popup-tip{background:#26141c;color:#fff0f3;border:1px solid #754052}
+body[data-app-style="retro"] #ceDrainMap .leaflet-popup-content-wrapper,body[data-app-style="retro"] #ceDrainMap .leaflet-popup-tip{background:#241943;color:#fff7e8;border:1px solid #704ca2}
+
 </style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'"><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#101510"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Canberra Explorer"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon.svg" type="image/svg+xml"></head>
 <body>
 <header><div class="brand">CANBERRA EXPLORER</div><h1>Canberra Explorer</h1><p>Abandoned places, local history &amp; field notes</p><div id="connectionStatus" class="connection-status" role="status" aria-live="polite"><span class="connection-dot"></span><span>Checking connection…</span></div></header>
