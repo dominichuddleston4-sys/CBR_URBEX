@@ -1,6 +1,6 @@
 ## 4.0 expansion prepared: abandoned heritage stops + Drains tools — 14 December 2026
 
-- Promoted seven existing, source-documented public heritage ruin records into the Abandoned Places category: Bobeyan Homestead Ruins, Lone Pine Homestead Ruins, Tin Dish School, Palmerville, The Valley Ruin and both Crinigan's Hut entries. Their notes retain public-track / park-only guidance; no coordinates were invented for remote or sensitive sites.
+- Promoted seven existing, source-documented public heritage ruin records into the Abandoned Places category: Bobeyan Homestead Ruins, Lone Pine Homestead Ruins, Tin Dish School, Palmerville, The Valley Ruin and both Crinigan's Hut entries. Added the newly documented Former Flints Homestead Site as a public trailhead-reference pin (not an exact ruin coordinate). Their notes retain public-track / park-only guidance; no coordinates were invented for remote or sensitive sites.
 - Added Drains map layer controls for ACT Government surface channels, green representative pins, yellow public surface-water pins and red unverified district research groups.
 - Added feature totals, show-all, fit-to-features and reset-view map tools to make the Drains map easier to explore.
 - Underground routes, entrances, access points and exact coordinates from private KML material remain excluded.
