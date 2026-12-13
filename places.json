@@ -1361,5 +1361,15 @@
     "category": "Abandoned Places",
     "lat": -35.3351269,
     "lon": 149.3244767
+  },
+  {
+    "name": "Fassifern Homestead — Former Riding School Site",
+    "area": "Dunlop / Ginninderra Drive area, Canberra ACT — broad historical site reference only; no public access or precise pin established.",
+    "status": "Historic homestead / former riding-school site — current building condition, ownership and lawful public access unverified",
+    "notes": "Zuniz lists a Fassifern Homestead location in its Canberra map. Region Canberra reporting from 11 March 2015 describes the Fassifern property at the end of Ginninderra Drive in Dunlop as fenced off; a commenter identifying the former use says the building shown was the riding-school office, not necessarily the original homestead. ACT planning material records historical buildings associated with the Fassifern site. This is included as an unverified historical research lead only, not as a confirmed abandoned building or visitor destination. No coordinates or access details are published. Do not enter or approach fenced/private land; verify current status and permission with the landholder before any visit. Sources: https://region.com.au/ghost-at-fassifern/142890/ ; https://www.planning.act.gov.au/__data/assets/pdf_file/0004/2354215/SUPP-EIS-201800010-APPENDIX-I-PART-1-ESA-and-SITE-SUITABILITY-SESL.pdf",
+    "category": "Abandoned Places",
+    "confirmedLocation": false,
+    "lat": null,
+    "lon": null
   }
 ]
