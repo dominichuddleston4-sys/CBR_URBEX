@@ -102,32 +102,63 @@ public class NearbyDrainAlertService extends Service implements LocationListener
     private void checkNearby(Location userLocation) {
         long now=System.currentTimeMillis();
         android.content.SharedPreferences prefs=getSharedPreferences("canberra_explorer_drain_alerts", MODE_PRIVATE);
+        if(now-prefs.getLong("last_summary_alert",0L) < ALERT_COOLDOWN_MS) return;
+        class Nearby {
+            final DrainPoint point; final float distance;
+            Nearby(DrainPoint point,float distance){this.point=point;this.distance=distance;}
+        }
+        List<Nearby> nearby=new ArrayList<>();
         for(DrainPoint point:points) {
             float[] result=new float[1];
             Location.distanceBetween(userLocation.getLatitude(), userLocation.getLongitude(), point.lat, point.lon, result);
-            if(result[0] > ALERT_RADIUS_METRES) continue;
-            String key="alert_"+Integer.toHexString(point.id.hashCode());
-            long last=prefs.getLong(key,0L);
-            if(now-last < ALERT_COOLDOWN_MS) continue;
-            prefs.edit().putLong(key,now).apply();
-            showNearbyNotification(point, result[0]);
+            if(result[0] <= ALERT_RADIUS_METRES) nearby.add(new Nearby(point,result[0]));
         }
+        if(nearby.isEmpty()) return;
+        java.util.Collections.sort(nearby,(a,b)->Float.compare(a.distance,b.distance));
+        prefs.edit().putLong("last_summary_alert",now).apply();
+        showNearbySummaryNotification(nearby);
     }
 
-    private void showNearbyNotification(DrainPoint point, float distance) {
-        Intent open=new Intent(this, MainActivity.class);
-        open.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        PendingIntent pending=PendingIntent.getActivity(this, point.id.hashCode(), open,
-            PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT>=23?PendingIntent.FLAG_IMMUTABLE:0));
-        String distanceText=distance<1000?Math.round(distance)+" m":String.format(java.util.Locale.getDefault(),"%.1f km",distance/1000.0);
-        Notification notification=new NotificationCompat.Builder(this,CHANNEL_ID)
-            .setSmallIcon(android.R.drawable.ic_dialog_map)
-            .setContentTitle("Mapped Drains location nearby")
-            .setContentText(point.name+" · "+distanceText+" away")
-            .setStyle(new NotificationCompat.BigTextStyle().bigText(point.name+" is "+distanceText+" away. This is a surface map reference only. Stay on public paths; never enter stormwater infrastructure."))
-            .setContentIntent(pending).setAutoCancel(true).setPriority(NotificationCompat.PRIORITY_DEFAULT).build();
-        NotificationManager manager=(NotificationManager)getSystemService(NOTIFICATION_SERVICE);
-        if(manager!=null) manager.notify(point.id.hashCode(),notification);
+    private void showNearbySummaryNotification(List<?> rawNearby) {
+        @SuppressWarnings("unchecked")
+        List<Object> nearby=(List<Object>)rawNearby;
+        Object first=nearby.get(0);
+        try {
+            java.lang.reflect.Field pointField=first.getClass().getDeclaredField("point");
+            java.lang.reflect.Field distanceField=first.getClass().getDeclaredField("distance");
+            pointField.setAccessible(true); distanceField.setAccessible(true);
+            DrainPoint closest=(DrainPoint)pointField.get(first);
+            float closestDistance=distanceField.getFloat(first);
+            Intent open=new Intent(this, MainActivity.class);
+            open.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            open.putExtra("drain_alert_name",closest.name);
+            open.putExtra("drain_alert_lat",closest.lat);
+            open.putExtra("drain_alert_lon",closest.lon);
+            PendingIntent pending=PendingIntent.getActivity(this, 4302, open,
+                PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT>=23?PendingIntent.FLAG_IMMUTABLE:0));
+            StringBuilder details=new StringBuilder();
+            int limit=Math.min(5,nearby.size());
+            for(int i=0;i<limit;i++) {
+                Object item=nearby.get(i);
+                DrainPoint point=(DrainPoint)item.getClass().getDeclaredField("point").get(item);
+                float distance=item.getClass().getDeclaredField("distance").getFloat(item);
+                if(details.length()>0)details.append("\\n");
+                details.append(point.name).append(" · ").append(formatDistance(distance));
+            }
+            String text=nearby.size()+" mapped surface locations within 10 km. Closest: "+closest.name+" · "+formatDistance(closestDistance);
+            Notification notification=new NotificationCompat.Builder(this,CHANNEL_ID)
+                .setSmallIcon(android.R.drawable.ic_dialog_map)
+                .setContentTitle("Mapped Drains locations nearby")
+                .setContentText(text)
+                .setStyle(new NotificationCompat.BigTextStyle().bigText(text+"\\n\\nNearby:\\n"+details+"\\n\\nSurface map references only. Stay on public paths; never enter stormwater infrastructure."))
+                .setContentIntent(pending).setAutoCancel(true).setPriority(NotificationCompat.PRIORITY_DEFAULT).build();
+            NotificationManager manager=(NotificationManager)getSystemService(NOTIFICATION_SERVICE);
+            if(manager!=null) manager.notify(4302,notification);
+        } catch(Exception ignored) { }
+    }
+
+    private String formatDistance(float distance) {
+        return distance<1000?Math.round(distance)+" m":String.format(java.util.Locale.getDefault(),"%.1f km",distance/1000.0);
     }
 
     private Notification buildServiceNotification() {
