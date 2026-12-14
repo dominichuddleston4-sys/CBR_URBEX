@@ -630,6 +630,11 @@ public class MainActivity extends Activity {
             checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
             checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) return;
         if (Build.VERSION.SDK_INT >= 29 && checkSelfPermission(Manifest.permission.ACCESS_BACKGROUND_LOCATION) != PackageManager.PERMISSION_GRANTED) return;
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            getSharedPreferences(DRAIN_ALERT_PREFS, MODE_PRIVATE).edit().putBoolean("enabled", false).putBoolean("pending", false).apply();
+            Toast.makeText(this, "Notification permission is required. Nearby Drains alerts remain off.", Toast.LENGTH_LONG).show();
+            return;
+        }
         Intent service = new Intent(this, NearbyDrainAlertService.class);
         if (Build.VERSION.SDK_INT >= 26) startForegroundService(service); else startService(service);
         prefs.edit().putBoolean("pending", false).apply();
@@ -804,7 +809,10 @@ public class MainActivity extends Activity {
         }
         if (requestCode == DRAIN_ALERT_NOTIFICATION_REQUEST) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) configureNearbyDrainAlerts(true, pendingDrainAlertJson);
-            else Toast.makeText(this, "Notifications are blocked. Allow notifications to receive nearby Drains alerts.", Toast.LENGTH_LONG).show();
+            else {
+                getSharedPreferences(DRAIN_ALERT_PREFS, MODE_PRIVATE).edit().putBoolean("enabled", false).putBoolean("pending", false).apply();
+                Toast.makeText(this, "Notifications are blocked. Nearby Drains alerts remain off.", Toast.LENGTH_LONG).show();
+            }
             return;
         }
         if (requestCode == DRAIN_ALERT_BACKGROUND_REQUEST) {
