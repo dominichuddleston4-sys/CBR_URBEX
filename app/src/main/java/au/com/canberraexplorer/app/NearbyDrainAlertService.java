@@ -74,7 +74,7 @@ public class NearbyDrainAlertService extends Service implements LocationListener
             for (int i=0; i<array.length() && i<25000; i++) {
                 JSONObject item=array.optJSONObject(i); if(item==null) continue;
                 double lat=item.optDouble("lat", Double.NaN), lon=item.optDouble("lon", Double.NaN);
-                if(!Double.isFinite(lat)||!Double.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180) continue;
+                if(Double.isNaN(lat)||Double.isInfinite(lat)||Double.isNaN(lon)||Double.isInfinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180) continue;
                 points.add(new DrainPoint(item.optString("id","point-"+i), item.optString("name","Mapped public surface-water asset"), lat, lon));
             }
         } catch (Exception ignored) { }
