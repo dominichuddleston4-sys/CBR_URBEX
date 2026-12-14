@@ -84,10 +84,12 @@ public class NearbyDrainAlertService extends Service implements LocationListener
         try {
             if (locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER))
                 locationManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, UPDATE_INTERVAL_MS, MIN_DISTANCE_METRES, this);
-            if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER))
+            if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                && locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER))
                 locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, UPDATE_INTERVAL_MS, MIN_DISTANCE_METRES, this);
             Location last = locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
-            if (last == null) last = locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER);
+            if (last == null && checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED)
+                last = locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER);
             if (last != null) checkNearby(last);
         } catch (SecurityException ignored) { stopSelf(); }
     }
