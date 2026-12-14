@@ -1233,11 +1233,11 @@ function setTab(t,b){tab=t;renderLimit=60;document.body.dataset.activeTab=t;docu
  if(!Number.isFinite(lat)||!Number.isFinite(lon))return;
  setTab("drains",null);
  const open=()=>{
-  if(!window.ceDrainMap){setTimeout(open,250);return;}
-  window.ceDrainMap.setView([lat,lon],16);
+  if(!ceDrainMap){setTimeout(open,250);return;}
+  ceDrainMap.setView([lat,lon],16);
   const search=document.getElementById("ceDrainSearch");
   if(search){search.value=name;filterDrainFeatures();}
-  const groups=[window.ceDrainMap._officialDrainPins,window.ceDrainMap._officialWetlandPins];
+  const groups=[ceDrainMap._officialDrainPins,ceDrainMap._officialWetlandPins];
   groups.forEach(group=>{if(!group)return;group.eachLayer(layer=>{if(!layer.getLatLng)return;const p=layer.getLatLng();if(Math.abs(p.lat-lat)<0.0008&&Math.abs(p.lng-lon)<0.0008&&layer.openPopup)layer.openPopup();});});
  };
  requestAnimationFrame(open);
