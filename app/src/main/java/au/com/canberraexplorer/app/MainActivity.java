@@ -71,6 +71,8 @@ public class MainActivity extends Activity {
     private static final int DRAIN_ALERT_BACKGROUND_REQUEST = 48;
     private static final String DRAIN_ALERT_PREFS = "canberra_explorer_drain_alerts";
     private String pendingDrainAlertJson = "[]";
+    private String pendingDrainAlertName;
+    private double pendingDrainAlertLat, pendingDrainAlertLon;
     private static final int GOOGLE_SIGN_IN_REQUEST = 44;
     private static final int PHOTO_PICKER_REQUEST = 45;
     private String pendingPhotoLocationId, pendingPhotoCaption, pendingPhotoCallback;
@@ -94,6 +96,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        readDrainAlertIntent(getIntent());
         getWindow().setStatusBarColor(Color.rgb(10, 24, 17));
         getWindow().setNavigationBarColor(Color.BLACK);
         downloadManager = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
@@ -197,6 +200,11 @@ public class MainActivity extends Activity {
                 try { startActivity(new Intent(Intent.ACTION_VIEW, uri)); }
                 catch (Exception ignored) { }
                 return true;
+            }
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                dispatchPendingDrainAlertIntent();
             }
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -548,6 +556,30 @@ public class MainActivity extends Activity {
         IntentFilter filter = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(downloadReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
         else registerReceiver(downloadReceiver, filter);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        readDrainAlertIntent(intent);
+        dispatchPendingDrainAlertIntent();
+    }
+
+    private void readDrainAlertIntent(Intent intent) {
+        if (intent == null || !intent.hasExtra("drain_alert_name")) return;
+        pendingDrainAlertName = intent.getStringExtra("drain_alert_name");
+        pendingDrainAlertLat = intent.getDoubleExtra("drain_alert_lat", 0);
+        pendingDrainAlertLon = intent.getDoubleExtra("drain_alert_lon", 0);
+    }
+
+    private void dispatchPendingDrainAlertIntent() {
+        if (webView == null || pendingDrainAlertName == null) return;
+        String name = pendingDrainAlertName;
+        double lat = pendingDrainAlertLat, lon = pendingDrainAlertLon;
+        pendingDrainAlertName = null;
+        webView.evaluateJavascript("window.ceOpenDrainAlertLocation && window.ceOpenDrainAlertLocation(" +
+            JSONObject.quote(name) + "," + lat + "," + lon + ");", null);
     }
 
     @Override
