@@ -66,6 +66,13 @@ import java.net.URL;
 
 public class MainActivity extends Activity {
     private static final int LOCATION_REQUEST = 42;
+    private static final int DRAIN_ALERT_LOCATION_REQUEST = 46;
+    private static final int DRAIN_ALERT_NOTIFICATION_REQUEST = 47;
+    private static final int DRAIN_ALERT_BACKGROUND_REQUEST = 48;
+    private static final String DRAIN_ALERT_PREFS = "canberra_explorer_drain_alerts";
+    private String pendingDrainAlertJson = "[]";
+    private String pendingDrainAlertName;
+    private double pendingDrainAlertLat, pendingDrainAlertLon;
     private static final int GOOGLE_SIGN_IN_REQUEST = 44;
     private static final int PHOTO_PICKER_REQUEST = 45;
     private String pendingPhotoLocationId, pendingPhotoCaption, pendingPhotoCallback;
@@ -89,6 +96,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        readDrainAlertIntent(getIntent());
         getWindow().setStatusBarColor(Color.rgb(10, 24, 17));
         getWindow().setNavigationBarColor(Color.BLACK);
         downloadManager = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
@@ -194,6 +202,11 @@ public class MainActivity extends Activity {
                 return true;
             }
             @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                dispatchPendingDrainAlertIntent();
+            }
+            @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 if (!request.isForMainFrame()) return false;
                 return handleNavigation(request.getUrl().toString());
@@ -204,6 +217,12 @@ public class MainActivity extends Activity {
             }
         });
         webView.addJavascriptInterface(new Object() {
+            @JavascriptInterface public boolean isDrainAlertsEnabled() {
+                return getSharedPreferences(DRAIN_ALERT_PREFS, MODE_PRIVATE).getBoolean("enabled", false);
+            }
+            @JavascriptInterface public void configureDrainAlerts(boolean enabled, String locationsJson) {
+                runOnUiThread(() -> configureNearbyDrainAlerts(enabled, locationsJson));
+            }
             @JavascriptInterface public boolean startCompass() {
                 return MainActivity.this.startNativeCompass();
             }
@@ -540,6 +559,30 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        readDrainAlertIntent(intent);
+        dispatchPendingDrainAlertIntent();
+    }
+
+    private void readDrainAlertIntent(Intent intent) {
+        if (intent == null || !intent.hasExtra("drain_alert_name")) return;
+        pendingDrainAlertName = intent.getStringExtra("drain_alert_name");
+        pendingDrainAlertLat = intent.getDoubleExtra("drain_alert_lat", 0);
+        pendingDrainAlertLon = intent.getDoubleExtra("drain_alert_lon", 0);
+    }
+
+    private void dispatchPendingDrainAlertIntent() {
+        if (webView == null || pendingDrainAlertName == null) return;
+        String name = pendingDrainAlertName;
+        double lat = pendingDrainAlertLat, lon = pendingDrainAlertLon;
+        pendingDrainAlertName = null;
+        webView.evaluateJavascript("window.ceOpenDrainAlertLocation && window.ceOpenDrainAlertLocation(" +
+            JSONObject.quote(name) + "," + lat + "," + lon + ");", null);
+    }
+
+    @Override
     protected void onPause() {
         stopNativeCompass();
         super.onPause();
@@ -549,6 +592,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         if (firebaseAuth != null && firebaseAuth.getCurrentUser() != null) { registerCurrentUserAndCheckAccess(); checkForApkUpdate(); }
+        if (getSharedPreferences(DRAIN_ALERT_PREFS, MODE_PRIVATE).getBoolean("enabled", false)) startNearbyDrainAlertService();
         long pending = getPreferences(MODE_PRIVATE).getLong(PENDING_DOWNLOAD, -1);
         if (pending >= 0) {
             DownloadManager.Query query = new DownloadManager.Query().setFilterById(pending);
@@ -562,6 +606,71 @@ public class MainActivity extends Activity {
                 }
             } catch (Exception ignored) { }
         }
+    }
+
+    private void configureNearbyDrainAlerts(boolean enabled, String locationsJson) {
+        android.content.SharedPreferences prefs = getSharedPreferences(DRAIN_ALERT_PREFS, MODE_PRIVATE);
+        if (!enabled) {
+            prefs.edit().putBoolean("enabled", false).putBoolean("pending", false).apply();
+            stopService(new Intent(this, NearbyDrainAlertService.class));
+            Toast.makeText(this, "Nearby Drains alerts are off.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (locationsJson == null || locationsJson.length() > 4000000) {
+            Toast.makeText(this, "Drain map data is not ready. Open Drains and try again.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        try {
+            JSONArray points = new JSONArray(locationsJson);
+            if (points.length() > 25000) throw new IllegalArgumentException("Too many map points");
+            pendingDrainAlertJson = points.toString();
+            try (java.io.FileOutputStream output = openFileOutput("nearby_drain_alert_locations.json", MODE_PRIVATE)) {
+                output.write(pendingDrainAlertJson.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            }
+        } catch (Exception error) {
+            Toast.makeText(this, "Could not prepare nearby Drains alerts.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        prefs.edit().putBoolean("enabled", true).putBoolean("pending", true).apply();
+        if (Build.VERSION.SDK_INT >= 23 &&
+            checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
+            checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, DRAIN_ALERT_LOCATION_REQUEST);
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, DRAIN_ALERT_NOTIFICATION_REQUEST);
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= 29 && checkSelfPermission(Manifest.permission.ACCESS_BACKGROUND_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            if (Build.VERSION.SDK_INT == 29) {
+                requestPermissions(new String[]{Manifest.permission.ACCESS_BACKGROUND_LOCATION}, DRAIN_ALERT_BACKGROUND_REQUEST);
+            } else {
+                Toast.makeText(this, "To alert you while the app is closed, set Location permission to Allow all the time on the next screen, then return to Canberra Explorer.", Toast.LENGTH_LONG).show();
+                Intent settingsIntent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()));
+                startActivity(settingsIntent);
+            }
+            return;
+        }
+        startNearbyDrainAlertService();
+    }
+
+    private void startNearbyDrainAlertService() {
+        android.content.SharedPreferences prefs = getSharedPreferences(DRAIN_ALERT_PREFS, MODE_PRIVATE);
+        if (!prefs.getBoolean("enabled", false)) return;
+        if (Build.VERSION.SDK_INT >= 23 &&
+            checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
+            checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) return;
+        if (Build.VERSION.SDK_INT >= 29 && checkSelfPermission(Manifest.permission.ACCESS_BACKGROUND_LOCATION) != PackageManager.PERMISSION_GRANTED) return;
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            getSharedPreferences(DRAIN_ALERT_PREFS, MODE_PRIVATE).edit().putBoolean("enabled", false).putBoolean("pending", false).apply();
+            Toast.makeText(this, "Notification permission is required. Nearby Drains alerts remain off.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        Intent service = new Intent(this, NearbyDrainAlertService.class);
+        if (Build.VERSION.SDK_INT >= 26) startForegroundService(service); else startService(service);
+        prefs.edit().putBoolean("pending", false).apply();
+        Toast.makeText(this, "Nearby Drains alerts enabled · 10 km radius.", Toast.LENGTH_LONG).show();
     }
 
     private void registerCurrentUserAndCheckAccess() {
@@ -720,6 +829,29 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == DRAIN_ALERT_LOCATION_REQUEST) {
+            boolean granted = false;
+            for (int result : grantResults) if (result == PackageManager.PERMISSION_GRANTED) { granted = true; break; }
+            if (granted) configureNearbyDrainAlerts(true, pendingDrainAlertJson);
+            else {
+                getSharedPreferences(DRAIN_ALERT_PREFS, MODE_PRIVATE).edit().putBoolean("enabled", false).putBoolean("pending", false).apply();
+                Toast.makeText(this, "Location permission was not granted. Nearby alerts remain off.", Toast.LENGTH_LONG).show();
+            }
+            return;
+        }
+        if (requestCode == DRAIN_ALERT_NOTIFICATION_REQUEST) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) configureNearbyDrainAlerts(true, pendingDrainAlertJson);
+            else {
+                getSharedPreferences(DRAIN_ALERT_PREFS, MODE_PRIVATE).edit().putBoolean("enabled", false).putBoolean("pending", false).apply();
+                Toast.makeText(this, "Notifications are blocked. Nearby Drains alerts remain off.", Toast.LENGTH_LONG).show();
+            }
+            return;
+        }
+        if (requestCode == DRAIN_ALERT_BACKGROUND_REQUEST) {
+            if (Build.VERSION.SDK_INT < 29 || (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED)) startNearbyDrainAlertService();
+            else Toast.makeText(this, "Allow location all the time to receive alerts while Canberra Explorer is closed.", Toast.LENGTH_LONG).show();
+            return;
+        }
         if (requestCode == LOCATION_REQUEST && geoCallback != null) {
             boolean granted = false;
             for (int result : grantResults) if (result == PackageManager.PERMISSION_GRANTED) { granted = true; break; }
