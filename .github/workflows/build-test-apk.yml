@@ -101,10 +101,10 @@ jobs:
           distribution: temurin
           java-version: '25'
 
-      - name: Validate Firebase Firestore rules with the emulator
+      - name: Validate Firebase Firestore and Storage rules with emulators
         run: |
           npm install --global firebase-tools
-          firebase emulators:exec --only firestore --project demo-canberra-explorer "echo 'Firestore rules compiled successfully'"
+          firebase emulators:exec --only firestore,storage --project demo-canberra-explorer "echo 'Firestore and Storage rules compiled successfully'"
 
       - name: Set up Java for Android build
         uses: actions/setup-java@v4
