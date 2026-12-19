@@ -506,7 +506,7 @@ button,a,input,textarea,select{touch-action:manipulation}
 <h4>👥 User management</h4>
 <div id="adminUserStatus" style="font-size:13px;color:#ddd;margin:10px 0">Loading registered users…</div>
 <div id="adminUserList"></div>
-<p style="font-size:11px;color:#ffb4b4;margin:12px 0">Blocking and sign-out controls apply inside this app only; they do not disable a Google account.</p>
+<p style="font-size:11px;color:#ffb4b4;margin:12px 0">Account blocks stop an account. Device bans block this Android app identity until you manually remove the ban. It is app-scoped, not an IMEI or guaranteed permanent hardware fingerprint.</p>
 <button class="secondary" onclick="loadAdminUsers()">Refresh users</button>
 </div>
 <div id="adminModule-locations" class="admin-module" hidden>
@@ -985,6 +985,7 @@ function loadAdminUsers(){
   if(!users.length){list.innerHTML='<p style="color:#ddd">No registered accounts yet.</p>';return;}
   list.innerHTML=users.map(u=>{
    const uid=String(u.uid||"");
+   const deviceKey=String(u.deviceKey||"");
    if(!/^[A-Za-z0-9_-]{1,128}$/.test(uid))return "";
    const own=String(u.email||"").toLowerCase()==="dominichuddleston299@gmail.com";
    const seen=u.lastSeen?new Date(u.lastSeen).toLocaleString():"Not recorded";
@@ -994,6 +995,7 @@ function loadAdminUsers(){
     const blockLabel=u.blocked?"Unblock":"Block";
     const blockValue=u.blocked?"false":"true";
     controls='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:7px"><button class="secondary" onclick="changeAdminFlag(\''+uid+'\',\'blocked\','+blockValue+')">'+blockLabel+'</button><button class="secondary" onclick="changeAdminFlag(\''+uid+'\',\'forceSignOut\',true)">Request sign-out</button></div>';
+    if(/^[a-f0-9]{64}$/.test(deviceKey))controls=controls.replace('</div>','<button class="secondary" onclick="changeAdminDevice(\\''+deviceKey+'\\','+(!u.deviceBanned)+')">'+(u.deviceBanned?'Unban device':'Ban device')+'</button></div>');
     if(u.blocked)controls+='<small style="display:block;color:#ff9a9a;margin-top:5px">Blocked from this app</small>';
    }
    return '<div style="border-top:1px solid #444;padding:10px 0;color:#fff"><b>'+esc(u.displayName||"Explorer")+'</b><div style="font-size:12px;color:#ddd">'+esc(u.email||"")+'</div><div style="font-size:11px;color:#aaa">Last seen: '+esc(seen)+'</div>'+controls+'</div>';
@@ -1012,6 +1014,19 @@ function changeAdminFlag(uid,field,value){
   loadAdminUsers();
  };
  CanberraNative.setAdminUserFlag(uid,field,value,callback);
+}
+function changeAdminDevice(deviceKey,banned){
+ if(!/^[a-f0-9]{64}$/.test(deviceKey))return;
+ const reason=banned?(window.prompt("Reason for permanently banning this device (optional):")||""):"";
+ if(!confirm(banned?"Permanently ban this device until you manually remove the ban?":"Remove this device ban and restore access?"))return;
+ const callback=adminCallbackName();
+ window[callback]=raw=>{
+  delete window[callback];
+  let result;try{result=JSON.parse(raw);}catch(e){result={ok:false};}
+  alert(result.ok?(banned?"Device banned. It remains blocked until you unban it.":"Device ban removed."):(result.error||"Could not update device ban."));
+  loadAdminUsers();
+ };
+ CanberraNative.setAdminDeviceBan(deviceKey,banned,reason,callback);
 }
 function showAdminModule(name){
  document.querySelectorAll("#adminPanel .admin-module").forEach(el=>el.hidden=true);
