@@ -1,4 +1,4 @@
-<!-- Canberra Explorer 4.2 auto-update, performance and public-sites release candidate: version code 445 -->
+<!-- Canberra Explorer 4.3 security and interface upgrade: version code 446 -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -454,6 +454,14 @@ button,a,input,textarea,select{touch-action:manipulation}
  html:focus-within{scroll-behavior:auto}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* v4.3 accessible owner-admin interface */
+#adminPanel{max-height:min(72vh,760px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+#adminPanel h3,#adminPanel h4{letter-spacing:.2px}
+#adminPanel .admin-modules button{min-height:46px;white-space:normal}
+#adminPanel button:focus-visible,#settingsPanel button:focus-visible{outline:3px solid #54d6bd;outline-offset:3px}
+#adminUserList button{min-height:44px}
+@media(max-width:520px){#adminPanel{padding:12px!important;max-height:70dvh}#adminPanel .admin-modules{grid-template-columns:repeat(2,minmax(0,1fr))!important}#adminUserList>div{padding:13px 0!important}}
 </style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'"><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#101510"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Canberra Explorer"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon.svg" type="image/svg+xml"></head>
 <body>
 <header><div class="brand">CANBERRA EXPLORER</div><h1>Canberra Explorer</h1><p>Abandoned places, local history &amp; field notes</p><div id="connectionStatus" class="connection-status" role="status" aria-live="polite"><span class="connection-dot"></span><span>Checking connection…</span></div></header>
@@ -490,10 +498,10 @@ button,a,input,textarea,select{touch-action:manipulation}
 <div class="setting-row"><div><label>Reset app preferences</label><small>Restore the default appearance and map options</small></div><button class="secondary" type="button" onclick="resetAppSettings()">Reset</button></div>
 <div class="setting-row"><div><label>App information</label><small>Canberra Explorer · Version 2.0½</small></div><button class="secondary" type="button" onclick="showAppInfo()">About</button></div>
 <div id="logoutEntry" class="setting-row"><div><label>Sign out</label><small>Return to the sign-in screen on this device</small></div><button class="secondary" onclick="logoutFromApp()">Log out</button></div>
-<div id="adminEntry" class="setting-row"><div><label>🔒 Admin tools</label><small>Local admin panel · password required</small></div><button class="secondary" onclick="toggleAdminPanel()">Open admin</button></div>
+<div id="adminEntry" class="setting-row" hidden><div><label>🔒 Admin tools</label><small>Verified owner account required</small></div><button class="secondary" onclick="toggleAdminPanel()">Open Admin Panel</button></div>
 <section id="adminPanel" hidden style="margin:12px 0;padding:14px;border:1px solid #dc2330;border-radius:12px;background:#171717;color:#fff">
 <h3 style="color:#fff;margin:0 0 8px">Canberra Explorer Admin</h3>
-<p style="font-size:12px;color:#ddd">Local admin screen · unlocked for this app session only. Shared Firebase changes remain restricted to the verified owner account.</p>
+<p style="font-size:12px;color:#ddd">Secure owner-only controls. To restrict a device, open <b>Users</b>, find its account and tap <b>Ban device</b>. The ban remains active until you choose <b>Unban device</b>.</p>
 <div class="admin-modules" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:12px 0">
 <button class="secondary" onclick="showAdminModule('users')">👥 Users</button>
 <button class="secondary" onclick="showAdminModule('locations')">📍 Locations</button>
@@ -506,7 +514,7 @@ button,a,input,textarea,select{touch-action:manipulation}
 <h4>👥 User management</h4>
 <div id="adminUserStatus" style="font-size:13px;color:#ddd;margin:10px 0">Loading registered users…</div>
 <div id="adminUserList"></div>
-<p style="font-size:11px;color:#ffb4b4;margin:12px 0">Account blocks stop an account. Device bans block this Android app identity until you manually remove the ban. It is app-scoped, not an IMEI or guaranteed permanent hardware fingerprint.</p>
+<p style="font-size:11px;color:#ffb4b4;margin:12px 0">Account blocks stop an account. Device bans block the registered app identity until you manually remove the ban. This is app-scoped and is not an IMEI or guaranteed permanent hardware fingerprint.</p>
 <button class="secondary" onclick="loadAdminUsers()">Refresh users</button>
 </div>
 <div id="adminModule-locations" class="admin-module" hidden>
@@ -953,13 +961,12 @@ function toggleMapFullscreen(){
  setTimeout(()=>{if(map)map.invalidateSize();},220);
 }
 function openOfflineMap(){if(window.CanberraNative&&typeof CanberraNative.openOfflineMap==="function"){const features=all().filter(p=>p.lat!==null&&p.lat!==undefined&&p.lat!==""&&p.lon!==null&&p.lon!==undefined&&p.lon!==""&&Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lon))&&Math.abs(Number(p.lat))<=90&&Math.abs(Number(p.lon))<=180).map(p=>({type:"Feature",geometry:{type:"Point",coordinates:[Number(p.lon),Number(p.lat)]},properties:{name:p.name,status:p.status||"Research lead"}}));CanberraNative.openOfflineMap(JSON.stringify({type:"FeatureCollection",features}));}else{alert("Offline area downloads are available in the installed Android app.");}}
-let adminPanelUnlocked=false;
-let adminPasswordFailed=false;
 function refreshAdminVisibility(){
  const entry=document.getElementById("adminEntry");
  const panel=document.getElementById("adminPanel");
- if(entry)entry.hidden=false;
- if(panel&&!adminPanelUnlocked)panel.hidden=true;
+ const allowed=isVerifiedOwnerAdmin();
+ if(entry)entry.hidden=!allowed;
+ if(panel&&!allowed)panel.hidden=true;
 }
 function isVerifiedOwnerAdmin(){
  return !!(window.CanberraNative&&typeof CanberraNative.isAdminAccount==="function"&&CanberraNative.isAdminAccount()===true);
@@ -1052,30 +1059,15 @@ function saveAdminAnnouncementDraft(){
  catch(e){document.getElementById("adminAnnouncementStatus").textContent="Could not save this draft on this device.";}
 }
 function toggleAdminPanel(){
- refreshAdminVisibility();
  const panel=document.getElementById("adminPanel");
  if(!panel)return;
- if(!adminPanelUnlocked){
-  if(adminPasswordFailed){alert("Admin access is locked after the one allowed incorrect attempt. Close and reopen the app to try again.");return;}
-  const entered=window.prompt("Enter the admin password to unlock Canberra Explorer:");
-  if(entered===null)return;
-  if(entered!=="Genesis"){
-   adminPasswordFailed=true;
-   alert("Incorrect password. Admin access is now locked for this app session. Close and reopen the app to try again.");
-   return;
-  }
-  adminPanelUnlocked=true;
-  const entry=document.getElementById("adminEntry");
-  if(entry){const small=entry.querySelector("small");if(small)small.textContent="Unlocked for this app session. Closing the app locks it again.";}
+ if(!isVerifiedOwnerAdmin()){
+  refreshAdminVisibility();
+  alert("The Admin Panel is available only to the verified owner account in the installed Android app.");
+  return;
  }
  panel.hidden=!panel.hidden;
- if(!panel.hidden){
-  if(isVerifiedOwnerAdmin())loadAdminUsers();
-  else{
-   const status=document.getElementById("adminUserStatus");
-   if(status)status.textContent="Local admin screen unlocked. Shared account controls remain restricted to the verified owner account.";
-  }
- }
+ if(!panel.hidden)loadAdminUsers();
 }
 function logoutFromApp(){
  if(!window.CanberraNative||typeof CanberraNative.signOut!=="function"){alert("Sign out is available in the installed Android app.");return;}
