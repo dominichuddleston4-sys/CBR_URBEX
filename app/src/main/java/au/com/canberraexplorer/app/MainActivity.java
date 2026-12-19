@@ -617,7 +617,7 @@ public class MainActivity extends Activity {
     private void checkDeviceBanThenContinue() {
         FirebaseUser user = firebaseAuth == null ? null : firebaseAuth.getCurrentUser();
         if (user == null) { showSignInScreen(); return; }
-        if (isAdminAccount()) { loadMap(); registerCurrentUserAndCheckAccess(); return; }
+        if (isAdminAccount()) { registerCurrentUserAndCheckAccess(() -> loadMap()); return; }
         if (deviceKey == null || deviceKey.isEmpty()) { showDeviceRestriction("Device identity could not be verified."); return; }
         firestore.collection("deviceBans").document(deviceKey).get().addOnSuccessListener(doc -> {
             if (firebaseAuth.getCurrentUser() == null) return;
@@ -625,7 +625,7 @@ public class MainActivity extends Activity {
                 String reason=doc.getString("reason"); firebaseAuth.signOut();
                 if (googleSignInClient != null) googleSignInClient.signOut();
                 runOnUiThread(() -> showDeviceRestriction(reason));
-            } else { loadMap(); registerCurrentUserAndCheckAccess(); }
+            } else { registerCurrentUserAndCheckAccess(() -> loadMap()); }
         }).addOnFailureListener(error -> runOnUiThread(() ->
             showDeviceRestriction("The device restriction check could not reach the server. Connect to the internet and reopen the app.")));
     }
@@ -635,7 +635,7 @@ public class MainActivity extends Activity {
         return user != null && user.isEmailVerified() && "dominichuddleston299@gmail.com".equalsIgnoreCase(user.getEmail());
     }
 
-    private void registerCurrentUserAndCheckAccess() {
+    private void registerCurrentUserAndCheckAccess(Runnable onReady) {
         FirebaseUser user = firebaseAuth == null ? null : firebaseAuth.getCurrentUser();
         if (user == null || firestore == null) return;
         String uid = user.getUid();
@@ -664,17 +664,22 @@ public class MainActivity extends Activity {
             profile.put("lastSeen", FieldValue.serverTimestamp());
             profile.put("displayName", user.getDisplayName() == null ? "" : user.getDisplayName());
             profile.put("deviceKey", deviceKey);
+            Task<Void> saveTask;
             if (!doc.exists()) {
                 profile.put("uid", uid);
                 profile.put("email", user.getEmail() == null ? "" : user.getEmail());
                 profile.put("blocked", false);
                 profile.put("forceSignOut", false);
-                profile.put("deviceKey", deviceKey);
-                firestore.collection("appUsers").document(uid).set(profile);
+                saveTask = firestore.collection("appUsers").document(uid).set(profile);
             } else {
-                firestore.collection("appUsers").document(uid).update(profile);
+                saveTask = firestore.collection("appUsers").document(uid).update(profile);
             }
-        });
+            saveTask.addOnSuccessListener(unused -> {
+                if (onReady != null && firebaseAuth.getCurrentUser() != null) runOnUiThread(onReady);
+            }).addOnFailureListener(error -> runOnUiThread(() ->
+                showDeviceRestriction("Could not register this device securely. Check your connection or contact the administrator.")));
+        }).addOnFailureListener(error -> runOnUiThread(() ->
+            showDeviceRestriction("Could not verify this account's access. Connect to the internet and reopen the app.")));
     }
 
     private void checkForApkUpdate() {
