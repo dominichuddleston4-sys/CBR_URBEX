@@ -16,10 +16,10 @@ service firebase.storage {
     // Storage authorization within its two-document cross-service read limit:
     // one profile read plus the existing photo metadata read.
     function deviceAllowed() {
-      return signedIn()
+      return ownerAdmin() || (signedIn()
         && firestore.get(/databases/(default)/documents/appUsers/$(request.auth.uid)).data.deviceKey is string
         && firestore.get(/databases/(default)/documents/appUsers/$(request.auth.uid)).data.deviceKey.matches("^[a-f0-9]{64}$")
-        && firestore.get(/databases/(default)/documents/appUsers/$(request.auth.uid)).data.deviceBanned != true;
+        && firestore.get(/databases/(default)/documents/appUsers/$(request.auth.uid)).data.deviceBanned != true);
     }
 
     // Firestore metadata controls access to the stored image.
