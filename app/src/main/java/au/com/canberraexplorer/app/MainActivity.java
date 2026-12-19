@@ -357,18 +357,37 @@ public class MainActivity extends Activity {
                 if (!isAdminAccount() || !validCallback(callbackId) || deviceKey == null || !deviceKey.matches("[a-f0-9]{64}")) return;
                 FirebaseUser adminUser=firebaseAuth.getCurrentUser();
                 if(adminUser==null){sendAdminError(callbackId,"Administrator session expired. Sign in again.");return;}
-                adminUser.getIdToken(true).addOnSuccessListener(tokenResult -> {
-                    com.google.firebase.firestore.DocumentReference ref=firestore.collection("deviceBans").document(deviceKey);
-                    if(banned){
-                        Map<String,Object> record=new HashMap<>(); record.put("deviceKey",deviceKey); record.put("active",true);
-                        record.put("reason",reason==null?"":reason.substring(0,Math.min(300,reason.length())));
-                        record.put("bannedAt",FieldValue.serverTimestamp()); record.put("bannedBy",adminUser.getUid());
-                        record.put("deviceModel",Build.MANUFACTURER+" "+Build.MODEL);
-                        ref.set(record).addOnSuccessListener(unused -> sendAdminCallback(callbackId,"{\"ok\":true}"))
-                            .addOnFailureListener(error -> sendAdminError(callbackId,"Device ban failed: "+error.getMessage()));
-                    } else ref.delete().addOnSuccessListener(unused -> sendAdminCallback(callbackId,"{\"ok\":true}"))
-                        .addOnFailureListener(error -> sendAdminError(callbackId,"Device unban failed: "+error.getMessage()));
-                }).addOnFailureListener(error -> sendAdminError(callbackId,"Could not refresh administrator sign-in."));
+                adminUser.getIdToken(true).addOnSuccessListener(tokenResult ->
+                    firestore.collection("appUsers").whereEqualTo("deviceKey", deviceKey).get()
+                        .addOnSuccessListener(users -> {
+                            // Keep the mirror update atomic with the central ban record.
+                            // Firestore batches are limited to 500 writes; fail closed rather than
+                            // partially updating an unusually large shared-device account set.
+                            if (users.size() > 450) {
+                                sendAdminError(callbackId, "Too many accounts share this device key. Contact support for a safe manual review.");
+                                return;
+                            }
+                            com.google.firebase.firestore.WriteBatch batch = firestore.batch();
+                            for (DocumentSnapshot profile : users.getDocuments()) {
+                                batch.update(profile.getReference(), "deviceBanned", banned);
+                            }
+                            com.google.firebase.firestore.DocumentReference banRef = firestore.collection("deviceBans").document(deviceKey);
+                            if (banned) {
+                                Map<String,Object> record=new HashMap<>();
+                                record.put("deviceKey",deviceKey); record.put("active",true);
+                                record.put("reason",reason==null?"":reason.substring(0,Math.min(300,reason.length())));
+                                record.put("bannedAt",FieldValue.serverTimestamp()); record.put("bannedBy",adminUser.getUid());
+                                record.put("deviceModel",Build.MANUFACTURER+" "+Build.MODEL);
+                                batch.set(banRef, record);
+                            } else {
+                                batch.delete(banRef);
+                            }
+                            batch.commit()
+                                .addOnSuccessListener(unused -> sendAdminCallback(callbackId,"{\"ok\":true}"))
+                                .addOnFailureListener(error -> sendAdminError(callbackId, "Device ban update failed: " + error.getMessage()));
+                        })
+                        .addOnFailureListener(error -> sendAdminError(callbackId, "Could not find accounts using this device: " + error.getMessage()))
+                ).addOnFailureListener(error -> sendAdminError(callbackId,"Could not refresh administrator sign-in."));
             }
 
             private boolean validLocationId(String value) { return value != null && value.matches("[a-z0-9-]{1,80}"); }
@@ -670,6 +689,7 @@ public class MainActivity extends Activity {
                 profile.put("email", user.getEmail() == null ? "" : user.getEmail());
                 profile.put("blocked", false);
                 profile.put("forceSignOut", false);
+                profile.put("deviceBanned", false);
                 saveTask = firestore.collection("appUsers").document(uid).set(profile);
             } else {
                 saveTask = firestore.collection("appUsers").document(uid).update(profile);
