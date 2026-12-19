@@ -21,7 +21,7 @@ service cloud.firestore {
     }
 
     match /appUsers/{uid} {
-      allow get: if appAdmin() || (signedIn() && request.auth.uid == uid && deviceAllowed());
+      allow get: if signedIn() && (request.auth.uid == uid || appAdmin());
       allow list: if appAdmin();
       allow create: if signedIn()
         && request.auth.uid == uid
