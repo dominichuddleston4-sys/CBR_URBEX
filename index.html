@@ -995,7 +995,7 @@ function loadAdminUsers(){
     const blockLabel=u.blocked?"Unblock":"Block";
     const blockValue=u.blocked?"false":"true";
     controls='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:7px"><button class="secondary" onclick="changeAdminFlag(\''+uid+'\',\'blocked\','+blockValue+')">'+blockLabel+'</button><button class="secondary" onclick="changeAdminFlag(\''+uid+'\',\'forceSignOut\',true)">Request sign-out</button></div>';
-    if(/^[a-f0-9]{64}$/.test(deviceKey))controls=controls.replace('</div>','<button class="secondary" onclick="changeAdminDevice(\\''+deviceKey+'\\','+(!u.deviceBanned)+')">'+(u.deviceBanned?'Unban device':'Ban device')+'</button></div>');
+    if(/^[a-f0-9]{64}$/.test(deviceKey))controls=controls.replace('</div>','<button class="secondary" onclick="changeAdminDevice(&quot;'+deviceKey+'&quot;,'+(!u.deviceBanned)+')">'+(u.deviceBanned?'Unban device':'Ban device')+'</button></div>');
     if(u.blocked)controls+='<small style="display:block;color:#ff9a9a;margin-top:5px">Blocked from this app</small>';
    }
    return '<div style="border-top:1px solid #444;padding:10px 0;color:#fff"><b>'+esc(u.displayName||"Explorer")+'</b><div style="font-size:12px;color:#ddd">'+esc(u.email||"")+'</div><div style="font-size:11px;color:#aaa">Last seen: '+esc(seen)+'</div>'+controls+'</div>';
