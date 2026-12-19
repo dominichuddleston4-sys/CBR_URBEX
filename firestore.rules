@@ -14,7 +14,7 @@ service cloud.firestore {
       allow list: if appAdmin();
       allow create: if signedIn()
         && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(["uid", "email", "displayName", "lastSeen", "blocked", "forceSignOut"])
+        && request.resource.data.keys().hasOnly(["uid", "email", "displayName", "lastSeen", "blocked", "forceSignOut", "deviceKey"])
         && request.resource.data.uid == uid
         && request.resource.data.email == request.auth.token.email
         && (!("displayName" in request.resource.data)
@@ -22,11 +22,14 @@ service cloud.firestore {
                 && request.resource.data.displayName.size() <= 80))
         && request.resource.data.blocked == false
         && request.resource.data.forceSignOut == false
+        && request.resource.data.deviceKey is string
+        && request.resource.data.deviceKey.matches("^[a-f0-9]{64}$")
         && request.resource.data.lastSeen == request.time;
       allow update: if (
           signedIn() && request.auth.uid == uid
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["lastSeen", "displayName", "forceSignOut"])
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["lastSeen", "displayName", "forceSignOut", "deviceKey"])
           && request.resource.data.lastSeen == request.time
+          && (!("deviceKey" in request.resource.data.diff(resource.data).affectedKeys()) || request.resource.data.deviceKey.matches("^[a-f0-9]{64}$"))
           && (!("displayName" in request.resource.data.diff(resource.data).affectedKeys())
               || (request.resource.data.displayName is string
                   && request.resource.data.displayName.size() <= 80))
@@ -36,6 +39,13 @@ service cloud.firestore {
           appAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["blocked", "forceSignOut"])
         );
       allow delete: if appAdmin();
+    }
+
+    match /deviceBans/{deviceKey} {
+      // Signed-in clients can check a known hashed document ID; only the owner can enumerate or change bans.
+      allow get: if signedIn() && deviceKey.matches("^[a-f0-9]{64}$");
+      allow list: if appAdmin();
+      allow create, update, delete: if appAdmin();
     }
 
     match /locations/{locationId} {
