@@ -364,9 +364,9 @@ public class MainActivity extends Activity {
                         record.put("reason",reason==null?"":reason.substring(0,Math.min(300,reason.length())));
                         record.put("bannedAt",FieldValue.serverTimestamp()); record.put("bannedBy",adminUser.getUid());
                         record.put("deviceModel",Build.MANUFACTURER+" "+Build.MODEL);
-                        ref.set(record).addOnSuccessListener(unused -> sendAdminCallback(callbackId,"{\\"ok\\":true}"))
+                        ref.set(record).addOnSuccessListener(unused -> sendAdminCallback(callbackId,"{\"ok\":true}"))
                             .addOnFailureListener(error -> sendAdminError(callbackId,"Device ban failed: "+error.getMessage()));
-                    } else ref.delete().addOnSuccessListener(unused -> sendAdminCallback(callbackId,"{\\"ok\\":true}"))
+                    } else ref.delete().addOnSuccessListener(unused -> sendAdminCallback(callbackId,"{\"ok\":true}"))
                         .addOnFailureListener(error -> sendAdminError(callbackId,"Device unban failed: "+error.getMessage()));
                 }).addOnFailureListener(error -> sendAdminError(callbackId,"Could not refresh administrator sign-in."));
             }
