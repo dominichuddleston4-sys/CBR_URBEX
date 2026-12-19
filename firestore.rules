@@ -29,7 +29,7 @@ service cloud.firestore {
           signedIn() && request.auth.uid == uid
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["lastSeen", "displayName", "forceSignOut", "deviceKey"])
           && request.resource.data.lastSeen == request.time
-          && (!("deviceKey" in request.resource.data.diff(resource.data).affectedKeys()) || request.resource.data.deviceKey.matches("^[a-f0-9]{64}$"))
+          && (!("deviceKey" in request.resource.data.diff(resource.data).affectedKeys()) || (!("deviceKey" in resource.data) && request.resource.data.deviceKey.matches("^[a-f0-9]{64}$")))
           && (!("displayName" in request.resource.data.diff(resource.data).affectedKeys())
               || (request.resource.data.displayName is string
                   && request.resource.data.displayName.size() <= 80))
