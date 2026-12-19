@@ -63,6 +63,8 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.security.MessageDigest;
+import java.nio.charset.StandardCharsets;
 
 public class MainActivity extends Activity {
     private static final int LOCATION_REQUEST = 42;
@@ -71,6 +73,7 @@ public class MainActivity extends Activity {
     private String pendingPhotoLocationId, pendingPhotoCaption, pendingPhotoCallback;
     private FirebaseAuth firebaseAuth;
     private FirebaseFirestore firestore;
+    private String deviceKey;
     private GoogleSignInClient googleSignInClient;
     private static final int INSTALL_PERMISSION_REQUEST = 43;
     private static final String UPDATE_INFO_URL = "https://dominichuddleston4-sys.github.io/CBR_URBEX/version.json";
@@ -96,6 +99,7 @@ public class MainActivity extends Activity {
 
         firebaseAuth = FirebaseAuth.getInstance();
         firestore = FirebaseFirestore.getInstance();
+        deviceKey = createDeviceKey();
         GoogleSignInOptions signInOptions = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
             .requestIdToken(getString(R.string.default_web_client_id))
             .requestEmail()
@@ -103,7 +107,7 @@ public class MainActivity extends Activity {
         googleSignInClient = GoogleSignIn.getClient(this, signInOptions);
 
         if (firebaseAuth.getCurrentUser() == null) showSignInScreen();
-        else { loadMap(); registerCurrentUserAndCheckAccess(); }
+        else checkDeviceBanThenContinue();
     }
 
     private void showSignInScreen() {
@@ -310,17 +314,19 @@ public class MainActivity extends Activity {
                                     item.put("displayName", doc.getString("displayName") == null ? "" : doc.getString("displayName"));
                                     item.put("blocked", Boolean.TRUE.equals(doc.getBoolean("blocked")));
                                     item.put("forceSignOut", Boolean.TRUE.equals(doc.getBoolean("forceSignOut")));
+                                    item.put("deviceKey", doc.getString("deviceKey") == null ? "" : doc.getString("deviceKey"));
                                     com.google.firebase.Timestamp seen = doc.getTimestamp("lastSeen");
                                     item.put("lastSeen", seen == null ? 0 : seen.toDate().getTime());
                                     users.put(item);
                                 } catch (Exception ignored) { }
                             }
-                            try {
-                                JSONObject result = new JSONObject();
-                                result.put("ok", true);
-                                result.put("users", users);
-                                sendAdminCallback(callbackId, result.toString());
-                            } catch (Exception ignored) { sendAdminError(callbackId, "Could not format user list."); }
+                            firestore.collection("deviceBans").get().addOnSuccessListener(bans -> {
+                                java.util.HashSet<String> bannedKeys = new java.util.HashSet<>();
+                                for (DocumentSnapshot ban : bans.getDocuments()) if (Boolean.TRUE.equals(ban.getBoolean("active"))) bannedKeys.add(ban.getId());
+                                for (int i=0;i<users.length();i++) { JSONObject item=users.optJSONObject(i); if(item!=null) { try { item.put("deviceBanned",bannedKeys.contains(item.optString("deviceKey"))); } catch (org.json.JSONException ignored) { } } }
+                                try { JSONObject result=new JSONObject(); result.put("ok",true); result.put("users",users); sendAdminCallback(callbackId,result.toString()); }
+                                catch(Exception ignored) { sendAdminError(callbackId,"Could not format user list."); }
+                            }).addOnFailureListener(error -> sendAdminError(callbackId,"Could not load device ban status: "+error.getMessage()));
                         }).addOnFailureListener(error ->
                             sendAdminError(callbackId, "Firestore read failed (" + error.getMessage() + "). Publish firestore.rules in Firebase Console and confirm Firestore Database exists."))
                 ).addOnFailureListener(error ->
@@ -345,6 +351,24 @@ public class MainActivity extends Activity {
                 ).addOnFailureListener(error ->
                     sendAdminError(callbackId, "Could not refresh administrator sign-in. Sign out and back in."));
 
+            }
+
+            @JavascriptInterface public void setAdminDeviceBan(String deviceKey, boolean banned, String reason, String callbackId) {
+                if (!isAdminAccount() || !validCallback(callbackId) || deviceKey == null || !deviceKey.matches("[a-f0-9]{64}")) return;
+                FirebaseUser adminUser=firebaseAuth.getCurrentUser();
+                if(adminUser==null){sendAdminError(callbackId,"Administrator session expired. Sign in again.");return;}
+                adminUser.getIdToken(true).addOnSuccessListener(tokenResult -> {
+                    com.google.firebase.firestore.DocumentReference ref=firestore.collection("deviceBans").document(deviceKey);
+                    if(banned){
+                        Map<String,Object> record=new HashMap<>(); record.put("deviceKey",deviceKey); record.put("active",true);
+                        record.put("reason",reason==null?"":reason.substring(0,Math.min(300,reason.length())));
+                        record.put("bannedAt",FieldValue.serverTimestamp()); record.put("bannedBy",adminUser.getUid());
+                        record.put("deviceModel",Build.MANUFACTURER+" "+Build.MODEL);
+                        ref.set(record).addOnSuccessListener(unused -> sendAdminCallback(callbackId,"{\"ok\":true}"))
+                            .addOnFailureListener(error -> sendAdminError(callbackId,"Device ban failed: "+error.getMessage()));
+                    } else ref.delete().addOnSuccessListener(unused -> sendAdminCallback(callbackId,"{\"ok\":true}"))
+                        .addOnFailureListener(error -> sendAdminError(callbackId,"Device unban failed: "+error.getMessage()));
+                }).addOnFailureListener(error -> sendAdminError(callbackId,"Could not refresh administrator sign-in."));
             }
 
             private boolean validLocationId(String value) { return value != null && value.matches("[a-z0-9-]{1,80}"); }
@@ -461,7 +485,7 @@ public class MainActivity extends Activity {
                 GoogleSignInAccount account = task.getResult(ApiException.class);
                 AuthCredential credential = GoogleAuthProvider.getCredential(account.getIdToken(), null);
                 firebaseAuth.signInWithCredential(credential).addOnCompleteListener(this, authTask -> {
-                    if (authTask.isSuccessful()) { loadMap(); registerCurrentUserAndCheckAccess(); checkForApkUpdate(); }
+                    if (authTask.isSuccessful()) { checkDeviceBanThenContinue(); checkForApkUpdate(); }
                     else {
                         Toast.makeText(this, "Google sign-in failed. Please try again.", Toast.LENGTH_LONG).show();
                         showSignInScreen();
@@ -548,7 +572,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (firebaseAuth != null && firebaseAuth.getCurrentUser() != null) { registerCurrentUserAndCheckAccess(); checkForApkUpdate(); }
+        if (firebaseAuth != null && firebaseAuth.getCurrentUser() != null) { checkDeviceBanThenContinue(); checkForApkUpdate(); }
         long pending = getPreferences(MODE_PRIVATE).getLong(PENDING_DOWNLOAD, -1);
         if (pending >= 0) {
             DownloadManager.Query query = new DownloadManager.Query().setFilterById(pending);
@@ -564,7 +588,54 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void registerCurrentUserAndCheckAccess() {
+
+    private String createDeviceKey() {
+        try {
+            String androidId = Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
+            if (androidId == null || androidId.trim().isEmpty()) androidId = "unavailable";
+            byte[] digest = MessageDigest.getInstance("SHA-256").digest(("CanberraExplorer:" + getPackageName() + ":" + androidId).getBytes(StandardCharsets.UTF_8));
+            StringBuilder hex = new StringBuilder();
+            for (byte b : digest) hex.append(String.format(java.util.Locale.US, "%02x", b));
+            return hex.toString();
+        } catch (Exception e) { return ""; }
+    }
+
+    private void showDeviceRestriction(String reason) {
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL); layout.setGravity(Gravity.CENTER);
+        layout.setPadding(36,36,36,36); layout.setBackgroundColor(Color.rgb(18,18,18));
+        TextView title = new TextView(this); title.setText("Device restricted");
+        title.setTextColor(Color.WHITE); title.setTextSize(26); title.setGravity(Gravity.CENTER);
+        layout.addView(title, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        TextView detail = new TextView(this);
+        detail.setText("This device is blocked from Canberra Explorer.\\n\\nReason: " + (reason == null || reason.isEmpty() ? "No reason supplied." : reason) + "\\n\\nOnly the administrator can remove this restriction.");
+        detail.setTextColor(Color.LTGRAY); detail.setTextSize(15); detail.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.topMargin=20; layout.addView(detail,params); setContentView(layout);
+    }
+
+    private void checkDeviceBanThenContinue() {
+        FirebaseUser user = firebaseAuth == null ? null : firebaseAuth.getCurrentUser();
+        if (user == null) { showSignInScreen(); return; }
+        if (isAdminAccount()) { registerCurrentUserAndCheckAccess(() -> loadMap()); return; }
+        if (deviceKey == null || deviceKey.isEmpty()) { showDeviceRestriction("Device identity could not be verified."); return; }
+        firestore.collection("deviceBans").document(deviceKey).get().addOnSuccessListener(doc -> {
+            if (firebaseAuth.getCurrentUser() == null) return;
+            if (Boolean.TRUE.equals(doc.getBoolean("active"))) {
+                String reason=doc.getString("reason"); firebaseAuth.signOut();
+                if (googleSignInClient != null) googleSignInClient.signOut();
+                runOnUiThread(() -> showDeviceRestriction(reason));
+            } else { registerCurrentUserAndCheckAccess(() -> loadMap()); }
+        }).addOnFailureListener(error -> runOnUiThread(() ->
+            showDeviceRestriction("The device restriction check could not reach the server. Connect to the internet and reopen the app.")));
+    }
+
+    private boolean isAdminAccount() {
+        FirebaseUser user = firebaseAuth == null ? null : firebaseAuth.getCurrentUser();
+        return user != null && user.isEmailVerified() && "dominichuddleston299@gmail.com".equalsIgnoreCase(user.getEmail());
+    }
+
+    private void registerCurrentUserAndCheckAccess(Runnable onReady) {
         FirebaseUser user = firebaseAuth == null ? null : firebaseAuth.getCurrentUser();
         if (user == null || firestore == null) return;
         String uid = user.getUid();
@@ -592,16 +663,23 @@ public class MainActivity extends Activity {
             Map<String,Object> profile = new HashMap<>();
             profile.put("lastSeen", FieldValue.serverTimestamp());
             profile.put("displayName", user.getDisplayName() == null ? "" : user.getDisplayName());
+            profile.put("deviceKey", deviceKey);
+            Task<Void> saveTask;
             if (!doc.exists()) {
                 profile.put("uid", uid);
                 profile.put("email", user.getEmail() == null ? "" : user.getEmail());
                 profile.put("blocked", false);
                 profile.put("forceSignOut", false);
-                firestore.collection("appUsers").document(uid).set(profile);
+                saveTask = firestore.collection("appUsers").document(uid).set(profile);
             } else {
-                firestore.collection("appUsers").document(uid).update(profile);
+                saveTask = firestore.collection("appUsers").document(uid).update(profile);
             }
-        });
+            saveTask.addOnSuccessListener(unused -> {
+                if (onReady != null && firebaseAuth.getCurrentUser() != null) runOnUiThread(onReady);
+            }).addOnFailureListener(error -> runOnUiThread(() ->
+                showDeviceRestriction("Could not register this device securely. Check your connection or contact the administrator.")));
+        }).addOnFailureListener(error -> runOnUiThread(() ->
+            showDeviceRestriction("Could not verify this account's access. Connect to the internet and reopen the app.")));
     }
 
     private void checkForApkUpdate() {
