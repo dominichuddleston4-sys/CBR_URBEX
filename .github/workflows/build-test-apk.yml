@@ -89,9 +89,9 @@ jobs:
           const version = JSON.parse(fs.readFileSync('version.json', 'utf8'));
           const sw = fs.readFileSync('sw.js', 'utf8');
           const html = fs.readFileSync('index.html', 'utf8');
-          if (version.versionName !== '4.2' || version.versionCode !== 445) throw new Error('Unexpected 4.1 release metadata');
-          if (!sw.includes('canberra-explorer-v54')) throw new Error('Service-worker cache version is not v53');
-          if (!html.includes('4.2 auto-update, performance and public-sites release candidate: version code 445')) throw new Error('HTML release marker is out of sync');
+          if (version.versionName !== '4.3' || version.versionCode !== 446) throw new Error('Unexpected release metadata');
+          if (!sw.includes('canberra-explorer-v55')) throw new Error('Service-worker cache version is not v55');
+          if (!html.includes('4.3 security and interface upgrade: version code 446')) throw new Error('HTML release marker is out of sync');
           console.log('Release metadata, HTML marker and service-worker cache are aligned.');
           NODE
 
