@@ -1,3 +1,12 @@
+## Security and interface upgrade prepared: v4.3 — 20 December 2026
+
+- Removes the hard-coded local Admin Panel password. The panel is now shown and unlocked only when the installed Android app confirms the verified owner account; the local prompt was never a secure authorization boundary.
+- Makes the owner Admin Panel easier to find and use, with a direct Open Admin Panel label, clearer device-ban instructions, scrollable admin content and larger mobile controls.
+- Synchronizes device-ban state to each matching registered profile in the same Firestore batch as the central deviceBans record. New profiles start with deviceBanned=false; owner-only rules prevent users changing that field themselves.
+- Extends Firebase Storage authorization to reject uploads, downloads and pending-photo access for profiles marked deviceBanned, while retaining approved-photo metadata checks and owner/moderator moderation access. This uses the profile mirror so the Storage rule stays within Firebase's two-document cross-service lookup limit.
+- Bumps Android/PWA metadata to versionName 4.3 and versionCode 446; advances the service-worker shell cache to v55.
+- Status: prepared on a review branch. Firebase Firestore and Storage emulator validation, Android build, CodeQL, rule deployment, signed release and real-device testing are required before publication.
+
 ## Auto-update, performance and map expansion prepared: v4.2 — 14 December 2026
 
 - Advances Android/PWA release metadata to versionName 4.2 and versionCode 445; advances the service-worker shell cache to v54.
