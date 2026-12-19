@@ -323,7 +323,7 @@ public class MainActivity extends Activity {
                             firestore.collection("deviceBans").get().addOnSuccessListener(bans -> {
                                 java.util.HashSet<String> bannedKeys = new java.util.HashSet<>();
                                 for (DocumentSnapshot ban : bans.getDocuments()) if (Boolean.TRUE.equals(ban.getBoolean("active"))) bannedKeys.add(ban.getId());
-                                for (int i=0;i<users.length();i++) { JSONObject item=users.optJSONObject(i); if(item!=null)item.put("deviceBanned",bannedKeys.contains(item.optString("deviceKey"))); }
+                                for (int i=0;i<users.length();i++) { JSONObject item=users.optJSONObject(i); if(item!=null) { try { item.put("deviceBanned",bannedKeys.contains(item.optString("deviceKey"))); } catch (org.json.JSONException ignored) { } } }
                                 try { JSONObject result=new JSONObject(); result.put("ok",true); result.put("users",users); sendAdminCallback(callbackId,result.toString()); }
                                 catch(Exception ignored) { sendAdminError(callbackId,"Could not format user list."); }
                             }).addOnFailureListener(error -> sendAdminError(callbackId,"Could not load device ban status: "+error.getMessage()));
