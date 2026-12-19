@@ -25,7 +25,7 @@ service cloud.firestore {
       allow list: if appAdmin();
       allow create: if signedIn()
         && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(["uid", "email", "displayName", "lastSeen", "blocked", "forceSignOut", "deviceKey"])
+        && request.resource.data.keys().hasOnly(["uid", "email", "displayName", "lastSeen", "blocked", "forceSignOut", "deviceKey", "deviceBanned"])
         && request.resource.data.uid == uid
         && request.resource.data.email == request.auth.token.email
         && (!("displayName" in request.resource.data)
@@ -33,6 +33,7 @@ service cloud.firestore {
                 && request.resource.data.displayName.size() <= 80))
         && request.resource.data.blocked == false
         && request.resource.data.forceSignOut == false
+        && request.resource.data.deviceBanned == false
         && request.resource.data.deviceKey is string
         && request.resource.data.deviceKey.matches("^[a-f0-9]{64}$")
         && request.resource.data.lastSeen == request.time;
@@ -47,7 +48,7 @@ service cloud.firestore {
           && (!("forceSignOut" in request.resource.data.diff(resource.data).affectedKeys())
               || (resource.data.forceSignOut == true && request.resource.data.forceSignOut == false))
         ) || (
-          appAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["blocked", "forceSignOut"])
+          appAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["blocked", "forceSignOut", "deviceBanned"])
         );
       allow delete: if appAdmin();
     }
