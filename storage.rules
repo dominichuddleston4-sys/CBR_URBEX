@@ -7,20 +7,6 @@ service firebase.storage {
     function moderator() {
       return signedIn() && request.auth.token.moderator == true;
     }
-    function ownerAdmin() {
-      return signedIn()
-        && request.auth.token.email_verified == true
-        && request.auth.token.email == "dominichuddleston299@gmail.com";
-    }
-    // Mirror of the active device-ban state on appUsers/{uid}. This keeps
-    // Storage authorization within its two-document cross-service read limit:
-    // one profile read plus the existing photo metadata read.
-    function deviceAllowed() {
-      return ownerAdmin() || (signedIn()
-        && firestore.get(/databases/(default)/documents/appUsers/$(request.auth.uid)).data.deviceKey is string
-        && firestore.get(/databases/(default)/documents/appUsers/$(request.auth.uid)).data.deviceKey.matches("^[a-f0-9]{64}$")
-        && firestore.get(/databases/(default)/documents/appUsers/$(request.auth.uid)).data.deviceBanned != true);
-    }
 
     // Firestore metadata controls access to the stored image.
     // Pending images are visible only to their uploader and trusted moderators.
@@ -28,14 +14,15 @@ service firebase.storage {
       function photoRecord() {
         return firestore.get(/databases/(default)/documents/locations/$(locationId)/photos/$(fileName)).data;
       }
-      allow read: if ownerAdmin() || moderator() || (deviceAllowed() && (
-        (photoRecord().storagePath == "locationPhotos/" + locationId + "/" + uploaderUid + "/" + fileName
+      allow read: if signedIn() && (
+        moderator()
+        || (photoRecord().storagePath == "locationPhotos/" + locationId + "/" + uploaderUid + "/" + fileName
             && photoRecord().status == "approved")
         || (request.auth.uid == uploaderUid
             && photoRecord().uploaderUid == uploaderUid
             && photoRecord().storagePath == "locationPhotos/" + locationId + "/" + uploaderUid + "/" + fileName)
-      ));
-      allow create: if deviceAllowed()
+      );
+      allow create: if signedIn()
         && request.auth.uid == uploaderUid
         && photoRecord().uploaderUid == uploaderUid
         && photoRecord().status == "pending"
@@ -44,8 +31,8 @@ service firebase.storage {
         && request.resource.size <= 10 * 1024 * 1024
         && request.resource.contentType.matches('image/(jpeg|png|webp)');
       allow update: if false;
-      allow delete: if ownerAdmin() || moderator()
-        || (deviceAllowed()
+      allow delete: if moderator()
+        || (signedIn()
             && request.auth.uid == uploaderUid
             && photoRecord().uploaderUid == uploaderUid
             && photoRecord().status == "pending"

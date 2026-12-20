@@ -2,17 +2,6 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
-    function deviceAllowed() {
-      let userPath = /databases/$(database)/documents/appUsers/$(request.auth.uid);
-      return signedIn()
-        && exists(userPath)
-        && get(userPath).data.deviceKey is string
-        && get(userPath).data.deviceKey.matches("^[a-f0-9]{64}$")
-        && (
-          !exists(/databases/$(database)/documents/deviceBans/$(get(userPath).data.deviceKey))
-          || get(/databases/$(database)/documents/deviceBans/$(get(userPath).data.deviceKey)).data.active != true
-        );
-    }
     function moderator() { return signedIn() && request.auth.token.moderator == true; }
     function appAdmin() {
       return signedIn()
@@ -25,7 +14,7 @@ service cloud.firestore {
       allow list: if appAdmin();
       allow create: if signedIn()
         && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(["uid", "email", "displayName", "lastSeen", "blocked", "forceSignOut", "deviceKey", "deviceBanned"])
+        && request.resource.data.keys().hasOnly(["uid", "email", "displayName", "lastSeen", "blocked", "forceSignOut"])
         && request.resource.data.uid == uid
         && request.resource.data.email == request.auth.token.email
         && (!("displayName" in request.resource.data)
@@ -33,38 +22,28 @@ service cloud.firestore {
                 && request.resource.data.displayName.size() <= 80))
         && request.resource.data.blocked == false
         && request.resource.data.forceSignOut == false
-        && request.resource.data.deviceBanned == false
-        && request.resource.data.deviceKey is string
-        && request.resource.data.deviceKey.matches("^[a-f0-9]{64}$")
         && request.resource.data.lastSeen == request.time;
       allow update: if (
           signedIn() && request.auth.uid == uid
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["lastSeen", "displayName", "forceSignOut", "deviceKey"])
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["lastSeen", "displayName", "forceSignOut"])
           && request.resource.data.lastSeen == request.time
-          && (!("deviceKey" in request.resource.data.diff(resource.data).affectedKeys()) || (!("deviceKey" in resource.data) && request.resource.data.deviceKey.matches("^[a-f0-9]{64}$")))
           && (!("displayName" in request.resource.data.diff(resource.data).affectedKeys())
               || (request.resource.data.displayName is string
                   && request.resource.data.displayName.size() <= 80))
           && (!("forceSignOut" in request.resource.data.diff(resource.data).affectedKeys())
               || (resource.data.forceSignOut == true && request.resource.data.forceSignOut == false))
         ) || (
-          appAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["blocked", "forceSignOut", "deviceBanned"])
+          appAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["blocked", "forceSignOut"])
         );
       allow delete: if appAdmin();
     }
 
-    match /deviceBans/{deviceKey} {
-      // Signed-in clients can check a known hashed document ID; only the owner can enumerate or change bans.
-      allow get: if signedIn() && deviceKey.matches("^[a-f0-9]{64}$");
-      allow list: if appAdmin();
-      allow create, update, delete: if appAdmin();
-    }
-
     match /locations/{locationId} {
-      allow read: if deviceAllowed() || appAdmin();
+      allow read: if signedIn();
       match /photos/{photoId} {
-        allow read: if (deviceAllowed() && (resource.data.status == "approved" || resource.data.uploaderUid == request.auth.uid)) || appAdmin() || moderator();
-        allow create: if deviceAllowed()
+        allow read: if signedIn()
+          && (resource.data.status == "approved" || resource.data.uploaderUid == request.auth.uid || appAdmin() || moderator());
+        allow create: if signedIn()
           && request.resource.data.keys().hasOnly([
             "uploaderUid", "uploaderName", "imageBase64", "contentType", "sizeBytes",
             "status", "createdAt", "caption"
@@ -91,10 +70,10 @@ service cloud.firestore {
           && request.resource.data.status in ["approved", "removed"]
           && request.resource.data.reviewedAt == request.time;
         allow delete: if appAdmin() || moderator()
-          || (deviceAllowed() && resource.data.uploaderUid == request.auth.uid && resource.data.status == "pending");
+          || (signedIn() && resource.data.uploaderUid == request.auth.uid && resource.data.status == "pending");
       }
       match /photoReports/{reportId} {
-        allow create: if deviceAllowed()
+        allow create: if signedIn()
           && request.resource.data.keys().hasOnly(["photoId", "reporterUid", "reason", "createdAt", "status"])
           && request.resource.data.reporterUid == request.auth.uid
           && request.resource.data.photoId is string
