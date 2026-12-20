@@ -1058,7 +1058,8 @@ function saveAdminAnnouncementDraft(){
  try{localStorage.setItem("ce_admin_announcement_draft",value);document.getElementById("adminAnnouncementStatus").textContent="Draft saved on this device only. It has not been published to other users.";}
  catch(e){document.getElementById("adminAnnouncementStatus").textContent="Could not save this draft on this device.";}
 }
-function toggleAdminPanel(){
+let adminPasswordFailures=0;
+async function toggleAdminPanel(){
  const panel=document.getElementById("adminPanel");
  if(!panel)return;
  if(!isVerifiedOwnerAdmin()){
@@ -1066,8 +1067,28 @@ function toggleAdminPanel(){
   alert("The Admin Panel is available only to the verified owner account in the installed Android app.");
   return;
  }
- panel.hidden=!panel.hidden;
- if(!panel.hidden)loadAdminUsers();
+ if(!panel.hidden){panel.hidden=true;return;}
+ if(adminPasswordFailures>=5){
+  alert("Too many incorrect password attempts. Reload the app to try again.");
+  return;
+ }
+ const entered=window.prompt("Enter the Admin Panel password:");
+ if(entered===null)return;
+ try{
+  const bytes=new TextEncoder().encode(entered);
+  const digest=await crypto.subtle.digest("SHA-256",bytes);
+  const hash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
+  if(hash!=="81ddc8d248b2dccdd3fdd5e84f0cad62b08f2d10b57f9a831c13451e5c5c80a5"){
+   adminPasswordFailures++;
+   alert("Incorrect password.");
+   return;
+  }
+  adminPasswordFailures=0;
+  panel.hidden=false;
+  loadAdminUsers();
+ }catch(e){
+  alert("Password verification is unavailable in this browser. Open the installed app and try again.");
+ }
 }
 function logoutFromApp(){
  if(!window.CanberraNative||typeof CanberraNative.signOut!=="function"){alert("Sign out is available in the installed Android app.");return;}
