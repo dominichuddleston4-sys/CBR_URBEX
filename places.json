@@ -554,9 +554,9 @@
   {
     "name": "Former Canberra PCYC Community Hub — Turner",
     "area": "Turner — former Watson Street PCYC site; public-road view only; active redevelopment.",
-    "status": "Former derelict building demolished in September 2025; 55-unit housing project reached topping-out milestone in May 2026",
+    "status": "Former derelict building demolished; redevelopment completed and now occupied affordable/social housing",
     "confirmedLocation": true,
-    "notes": "The storm-damaged former PCYC headquarters became derelict before demolition began on 23 September 2025. CHC reported the 55-unit social and affordable housing project reached its topping-out milestone on 7 May 2026, with completion expected in early 2027. This is no longer an abandoned building. Active construction site: stay outside hoarding and follow all traffic and site-safety signs. Checked 26 Nov 2026. Sources: https://chcaustralia.com.au/55-new-social-and-affordable-homes-a-step-closer-as-cpcyc-project-tops-out/ ; https://www.snowfoundation.org.au/news/turner-site-topping-out-a-milestone-worth-celebrating/ ; https://www.snowfoundation.org.au/wp-content/uploads/2025/09/Media-Release-Turner-CPCYC-Demolition.pdf"
+    "notes": "The former PCYC headquarters became derelict before demolition in September 2025. The site has since been redeveloped as Turner One, with 45 affordable rental apartments and 10 social housing apartments. First residents moved in during November 2026 and the development was reported officially opened on 1 December 2026. This is a completed housing development, not an abandoned building or urbex location. Do not enter residential/private areas; respect residents' privacy. Checked 24 Dec 2026. Sources: https://www.snowfoundation.org.au/about/our-timeline/ ; https://australiandeveloper.com.au/news/act-turner-pcyc-site-opens-10-social-45-affordable-homes-50-youth-applicants/ ; https://www.snowfoundation.org.au/news/turner-site-topping-out-a-milestone-worth-celebrating/"
   },
   {
     "name": "The Valley Ruin",
@@ -1361,5 +1361,12 @@
     "category": "Abandoned Places",
     "lat": -35.3351269,
     "lon": 149.3244767
+  },
+  {
+    "name": "Molonglo Internment Camp Reservoir Remains",
+    "area": "Fyshwick — general Radio Hill / industrial Fyshwick area; exact location withheld. No public visitor access confirmed.",
+    "status": "Surviving historic concrete reservoir remains — access and present condition unverified",
+    "notes": "The concrete service reservoir is documented as the principal surviving physical remnant of the 1918–1919 Molonglo Internment Camp and subsequent Molonglo Settlement. The camp occupied a much larger area of what is now Fyshwick; most buildings were removed or demolished. Archival ACT Government material and the Australian War Memorial document the camp and its water infrastructure; local heritage research identifies surviving reservoir walls. This entry is for historical awareness only. Exact pin and approach withheld because public access is not confirmed and the wider hill area is associated with communications infrastructure. Do not enter fenced, private or operational land; view only from an authorised public place if one is available. Hazards/condition have not been professionally assessed; avoid climbing or entering the structure. Checked 24 Dec 2026. Sources: https://www.archives.act.gov.au/find_of_the_month/2015/april/previous-find-of-the-month-42015-page-2 ; https://www.awm.gov.au/visit/exhibitions/salute/war/molonglo ; https://www.cityservices.act.gov.au/__data/assets/pdf_file/0003/471936/TAMS_Annual_Report_2006-07_-_Volume_1.pdf ; https://www.markbutz.com/JerrabomberraWetlandsReportFA.2.pdf ; https://region.com.au/this-hidden-concrete-pool-is-all-thats-left-of-canberras-wwi-concentration-camp/ (23 Aug 2022).",
+    "confirmedLocation": true
   }
 ]
